@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>2027 WINTER JEJU 🍊❄️ | Mario Pixel Travel Guide</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,21 +45,33 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
-      padding: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 56px) env(safe-area-inset-left);
       font-family: '粒線體', 'LixianFont', 'Cubic 11', 'DotGothic16', sans-serif;
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
       background-attachment: fixed;
       color: var(--pixel-border);
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100dvh;
       letter-spacing: 0.03em;
+    }
+
+    body.weather-blizzard {
+      background: linear-gradient(180deg, #93C5FD 0%, #DBEAFE 45%, #F8FAFC 100%);
+    }
+
+    body.weather-camellia {
+      background: linear-gradient(180deg, #7DD3FC 0%, #FCE7F3 48%, #FFF1F2 100%);
     }
 
     .font-pixel-en {
       font-family: 'Press Start 2P', '粒線體', monospace;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .font-lixian {
@@ -118,9 +130,9 @@
 
     @keyframes haenyeoSwim {
       0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
-      25% { transform: translateX(12px) translateY(-3px) rotate(-3deg); }
-      50% { transform: translateX(24px) translateY(1px) rotate(2deg); }
-      75% { transform: translateX(12px) translateY(-2px) rotate(-2deg); }
+      25% { transform: translateX(10px) translateY(-3px) rotate(-3deg); }
+      50% { transform: translateX(20px) translateY(1px) rotate(2deg); }
+      75% { transform: translateX(10px) translateY(-2px) rotate(-2deg); }
     }
 
     @keyframes waveShift {
@@ -135,6 +147,16 @@
       100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
     }
 
+    @keyframes snowFall {
+      0% { transform: translateY(-16px) translateX(0px); opacity: 0.95; }
+      100% { transform: translateY(100dvh) translateX(24px); opacity: 0.25; }
+    }
+
+    @keyframes floatScore {
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.15); opacity: 0; }
+    }
+
     .cloud-float { animation: floatCloud 6s ease-in-out infinite; }
     .cloud-float-slow { animation: floatCloud 9s ease-in-out infinite reverse; }
     .coin-anim { animation: coinBounce 1.6s ease-in-out infinite; }
@@ -143,6 +165,25 @@
     .jeju-speech-bubble {
       animation: popToast 2.4s ease forwards;
       pointer-events: none;
+    }
+
+    .snow-flake {
+      position: fixed;
+      top: -16px;
+      pointer-events: none;
+      z-index: 5;
+      animation: snowFall linear infinite;
+    }
+
+    .floating-score {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      font-family: 'Press Start 2P', '粒線體', monospace;
+      font-size: 11px;
+      color: #FACC15;
+      text-shadow: 2px 2px 0 #2C3E50;
+      animation: floatScore 0.85s ease-out forwards;
     }
 
     .card-completed {
@@ -215,40 +256,43 @@
     }
   </style>
 </head>
-<body class="pb-16 relative font-lixian">
+<body class="relative font-lixian">
 
-  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-90" aria-hidden="true">
-    <svg class="cloud-float absolute top-5 left-3 w-24 h-12" viewBox="0 0 24 12" fill="none">
+  <div id="weather-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-90" aria-hidden="true">
+    <svg class="cloud-float absolute top-5 left-3 w-20 sm:w-24 h-11 sm:h-12" viewBox="0 0 24 12" fill="none">
       <rect x="6" y="2" width="10" height="2" fill="#FFFFFF"/>
       <rect x="4" y="4" width="16" height="2" fill="#FFFFFF"/>
       <rect x="2" y="6" width="20" height="4" fill="#FFFFFF"/>
       <rect x="4" y="10" width="16" height="1" fill="#BAE6FD"/>
     </svg>
-    <svg class="cloud-float-slow absolute top-14 right-4 w-28 h-14" viewBox="0 0 24 12" fill="none">
+    <svg class="cloud-float-slow absolute top-14 right-3 w-24 sm:w-28 h-12 sm:h-14" viewBox="0 0 24 12" fill="none">
       <rect x="8" y="1" width="8" height="2" fill="#FFFFFF"/>
       <rect x="4" y="3" width="15" height="3" fill="#FFFFFF"/>
       <rect x="1" y="6" width="22" height="4" fill="#FFFFFF"/>
       <rect x="3" y="10" width="18" height="1" fill="#BAE6FD"/>
     </svg>
-    <div class="absolute top-28 left-1/4 text-white/75 text-xs animate-pulse">❄</div>
-    <div class="absolute top-40 right-1/4 text-white/80 text-sm animate-bounce">❄</div>
   </div>
 
-  <div class="relative z-10 max-w-xl mx-auto px-3 pt-3">
+  <div class="relative z-10 w-full max-w-xl mx-auto px-2.5 sm:px-3 pt-2.5 sm:pt-3">
 
-    <header class="pixel-box bg-[#FFFDF7] p-3 mb-3 relative overflow-hidden">
-      <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-700 mb-2 pb-1.5 border-b-2 border-dashed border-slate-300">
-        <div class="flex items-center gap-1.5">
-          <span class="inline-block w-2.5 h-2.5 bg-[#FF9F43] border border-[#2C3E50]"></span>
-          <span class="font-pixel-en text-[10px]">WORLD: JEJU</span>
+    <header class="pixel-box bg-[#FFFDF7] p-2.5 sm:p-3 mb-3 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-1.5 text-[10px] sm:text-xs text-slate-700 mb-2 pb-1.5 border-b-2 border-dashed border-slate-300">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="inline-block w-2.5 h-2.5 bg-[#FF9F43] border border-[#2C3E50] shrink-0"></span>
+          <span class="font-pixel-en text-[9px] sm:text-[10px] truncate">WORLD: JEJU</span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <span id="hud-progress-text" class="text-emerald-700 font-bold">CLEAR: 0%</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="hud-progress-text" class="text-emerald-700 font-bold whitespace-nowrap">CLEAR: 0%</span>
           <span class="coin-anim inline-block text-sm leading-none">🍊</span>
+          <button id="weather-toggle-btn" type="button" onclick="cycleWeather(event)"
+                  title="切換濟州天氣特效"
+                  class="pixel-btn bg-sky-100 hover:bg-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-800">
+            <span id="weather-icon">❄️</span>
+          </button>
           <button id="sfx-toggle-btn" type="button" onclick="toggleSound(event)"
                   title="切換 8-bit 音效"
-                  class="pixel-btn bg-amber-100 hover:bg-amber-200 px-2 py-0.5 text-[11px] font-bold text-slate-800 flex items-center gap-1">
+                  class="pixel-btn bg-amber-100 hover:bg-amber-200 px-1.5 sm:px-2 py-0.5 text-[11px] font-bold text-slate-800 flex items-center gap-1">
             <span id="sfx-icon">🔊</span>
             <span class="hidden sm:inline text-[10px]">SFX</span>
           </button>
@@ -256,35 +300,43 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 relative z-10">
-        <div>
-          <h1 class="font-pixel-en text-sm sm:text-lg text-[#2C3E50] leading-snug tracking-tight">
+        <div class="min-w-0">
+          <h1 class="font-pixel-en text-xs sm:text-lg text-[#2C3E50] leading-snug tracking-tight break-words">
             2027 WINTER JEJU <span class="inline-block">🍊❄️</span>
           </h1>
-          <p class="font-lixian text-sm sm:text-base text-[#E67E22] font-bold mt-0.5">
-            ★ TSAI＆ PEI's TRIP ★
+          <p class="font-lixian text-xs sm:text-base text-[#E67E22] font-bold mt-0.5">
+            ★ TSAI＆PEI's TRIP · 탐라 🍊 ★
           </p>
         </div>
 
         <button type="button" id="header-q-block" onclick="hitHeaderMysteryBlock(event)"
                 title="點擊敲擊問號磚塊！"
-                class="q-block w-12 h-12 flex flex-col items-center justify-center shrink-0 cursor-pointer active:scale-95">
-          <span class="font-pixel-en text-base text-[#2C3E50] leading-none">?</span>
-          <span class="text-[10px] font-bold text-[#2C3E50] mt-0.5">敲我</span>
+                class="q-block w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center shrink-0 cursor-pointer active:scale-95">
+          <span class="font-pixel-en text-sm sm:text-base text-[#2C3E50] leading-none">?</span>
+          <span class="text-[9px] sm:text-[10px] font-bold text-[#2C3E50] mt-0.5">敲我</span>
         </button>
       </div>
 
-      <div class="mt-3 relative h-24 rounded-md border-2 border-[#2C3E50] bg-gradient-to-b from-[#87CEFA] via-[#CBEBFF] to-[#E8F8F5] overflow-hidden select-none">
-        <svg class="absolute bottom-3 left-1/2 -translate-x-1/2 w-56 h-20 pointer-events-none" viewBox="0 0 64 24" fill="none">
+      <div class="mt-2.5 sm:mt-3 relative h-24 sm:h-28 rounded-md border-2 border-[#2C3E50] bg-gradient-to-b from-[#87CEFA] via-[#CBEBFF] to-[#E8F8F5] overflow-hidden select-none">
+        <!-- 城山日出峰像素剪影 -->
+        <svg class="absolute bottom-3 right-14 sm:right-20 w-14 h-12 pointer-events-none opacity-85" viewBox="0 0 24 16" fill="none">
+          <path d="M2 16L6 7H14L20 16H2Z" fill="#5D9B76"/>
+          <path d="M6 7L8 5H13L14 7H6Z" fill="#82C99A"/>
+        </svg>
+
+        <!-- 漢拏山白雪 -->
+        <svg class="absolute bottom-3 left-1/2 -translate-x-1/2 w-52 sm:w-60 h-20 pointer-events-none" viewBox="0 0 64 24" fill="none">
           <polygon points="4,24 24,5 40,5 60,24" fill="#5D6D7E"/>
           <polygon points="8,24 25,6 39,6 56,24" fill="#7F8C8D"/>
           <polygon points="20,9 24,5 32,7 40,5 44,9 38,11 32,9 26,11" fill="#FFFFFF"/>
           <rect x="27" y="5" width="10" height="2" fill="#D6EAF8"/>
         </svg>
 
+        <!-- 石頭爺爺 -->
         <button type="button" onclick="interactMascot('hareubang', event)"
                 title="點擊跟石頭爺爺打招呼！"
-                class="absolute bottom-3 left-3 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
-          <svg class="w-11 h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 20" fill="none">
+                class="absolute bottom-3 left-2.5 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+          <svg class="w-10 h-13 sm:w-11 sm:h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 20" fill="none">
             <rect x="7" y="0" width="2" height="1" fill="#27AE60"/>
             <rect x="4" y="1" width="8" height="3" fill="#FF9F43"/>
             <rect x="3" y="3" width="10" height="1" fill="#E67E22"/>
@@ -300,10 +352,11 @@
           </svg>
         </button>
 
+        <!-- 濟州橘子樹 -->
         <button type="button" onclick="interactMascot('tree', event)"
                 title="點擊搖晃濟州橘子樹！"
-                class="absolute bottom-3 right-3 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
-          <svg class="w-12 h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 18" fill="none">
+                class="absolute bottom-3 right-2.5 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+          <svg class="w-11 h-13 sm:w-12 sm:h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 18" fill="none">
             <rect x="4" y="1" width="8" height="2" fill="#2ECC71"/>
             <rect x="2" y="3" width="12" height="6" fill="#27AE60"/>
             <rect x="3" y="9" width="10" height="2" fill="#1E8449"/>
@@ -315,6 +368,7 @@
           </svg>
         </button>
 
+        <!-- 像素旅人 -->
         <div id="pixel-tourist" style="left: 31%;" class="absolute bottom-3 pointer-events-none">
           <svg class="w-7 h-8" viewBox="0 0 12 14" fill="none">
             <rect x="3" y="0" width="6" height="2" fill="#FF9F43"/>
@@ -328,9 +382,9 @@
           </svg>
         </div>
 
-        <div class="absolute bottom-0 inset-x-0 h-3 bg-[#58D68D] border-t-2 border-[#2C3E50] flex items-center justify-around px-8">
+        <div class="absolute bottom-0 inset-x-0 h-3 bg-[#58D68D] border-t-2 border-[#2C3E50] flex items-center justify-around px-4 sm:px-8">
           <span class="text-[9px] leading-none">🌺</span>
-          <span class="text-[9px] leading-none">🌼</span>
+          <span class="text-[9px] leading-none">🍊</span>
           <span class="text-[9px] leading-none">🌺</span>
         </div>
 
@@ -338,53 +392,53 @@
       </div>
     </header>
 
-    <nav class="sticky top-2 z-30 mb-4 bg-[#EBF8FF]/95 backdrop-blur-sm p-1.5 rounded-lg border-2 border-[#2C3E50] shadow-[3px_3px_0px_#2C3E50]" aria-label="行程天數切換">
-      <div class="grid grid-cols-5 gap-1.5" id="stage-tabs">
-        <button data-day="行前" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
-          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">行前</span>
-          <span class="font-lixian text-xs font-bold mt-0.5">ITEM</span>
+    <nav class="sticky top-1.5 z-30 mb-3.5 bg-[#EBF8FF]/95 backdrop-blur-sm p-1 sm:p-1.5 rounded-lg border-2 border-[#2C3E50] shadow-[3px_3px_0px_#2C3E50]" aria-label="行程天數切換">
+      <div class="grid grid-cols-5 gap-1 sm:gap-1.5" id="stage-tabs">
+        <button data-day="行前" class="stage-tab pixel-btn py-1.5 sm:py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[9px] sm:text-xs font-bold">行前</span>
+          <span class="font-lixian text-[11px] sm:text-xs font-bold mt-0.5">ITEM</span>
         </button>
-        <button data-day="1/13" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
-          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">1/13</span>
-          <span class="font-lixian text-xs font-bold mt-0.5">DAY 1</span>
+        <button data-day="1/13" class="stage-tab pixel-btn py-1.5 sm:py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[9px] sm:text-xs font-bold">1/13</span>
+          <span class="font-lixian text-[11px] sm:text-xs font-bold mt-0.5">DAY 1</span>
         </button>
-        <button data-day="1/14" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
-          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">1/14</span>
-          <span class="font-lixian text-xs font-bold mt-0.5">DAY 2</span>
+        <button data-day="1/14" class="stage-tab pixel-btn py-1.5 sm:py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[9px] sm:text-xs font-bold">1/14</span>
+          <span class="font-lixian text-[11px] sm:text-xs font-bold mt-0.5">DAY 2</span>
         </button>
-        <button data-day="1/15" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
-          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">1/15</span>
-          <span class="font-lixian text-xs font-bold mt-0.5">DAY 3</span>
+        <button data-day="1/15" class="stage-tab pixel-btn py-1.5 sm:py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[9px] sm:text-xs font-bold">1/15</span>
+          <span class="font-lixian text-[11px] sm:text-xs font-bold mt-0.5">DAY 3</span>
         </button>
-        <button data-day="1/16" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
-          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">1/16</span>
-          <span class="font-lixian text-xs font-bold mt-0.5">DAY 4</span>
+        <button data-day="1/16" class="stage-tab pixel-btn py-1.5 sm:py-2 px-0.5 sm:px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[9px] sm:text-xs font-bold">1/16</span>
+          <span class="font-lixian text-[11px] sm:text-xs font-bold mt-0.5">DAY 4</span>
         </button>
       </div>
     </nav>
 
-    <main id="app-content" class="space-y-3"></main>
+    <main id="app-content" class="space-y-3 touch-pan-y"></main>
 
-    <footer class="mt-8 pt-4 relative">
-      <div class="relative h-9 px-4 flex items-end justify-between">
-        <div class="haenyeo-swim flex items-center gap-1.5 mb-[-4px] z-10">
+    <footer class="mt-7 pt-3 relative">
+      <div class="relative h-9 px-3 sm:px-4 flex items-end justify-between">
+        <button type="button" onclick="tapHaenyeo(event)" class="haenyeo-swim flex items-center gap-1.5 mb-[-4px] z-10 cursor-pointer focus:outline-none">
           <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#FF9F43] border-2 border-[#2C3E50]"></span>
-          <span class="bg-[#2C3E50] text-white text-[10px] px-2 py-0.5 rounded-full border border-white font-bold">
-            🤿 濟州海女出沒中
+          <span class="bg-[#2C3E50] text-white text-[10px] px-2 py-0.5 rounded-full border border-white font-bold whitespace-nowrap">
+            🤿 濟州海女 · 點我
           </span>
-        </div>
+        </button>
 
         <div class="flex flex-col items-center z-10">
-          <div class="w-12 h-3.5 bg-[#58D68D] border-2 border-[#2C3E50] rounded-xs"></div>
-          <div class="w-9 h-5 bg-[#2ECC71] border-x-2 border-[#2C3E50]"></div>
+          <div class="w-11 h-3 bg-[#58D68D] border-2 border-[#2C3E50] rounded-xs"></div>
+          <div class="w-8 h-4 bg-[#2ECC71] border-x-2 border-[#2C3E50]"></div>
         </div>
       </div>
 
       <div class="jeju-ocean-waves"></div>
       <div class="mario-grass-strip"></div>
-      <div class="mario-ground py-3 px-4 text-center">
-        <p class="font-pixel-en text-[9px] text-white drop-shadow-[1px_1px_0px_#2C3E50]">
-          혼저옵서예! HAVE A SUPER JEJU TRIP ★
+      <div class="mario-ground py-2.5 sm:py-3 px-3 text-center">
+        <p class="font-pixel-en text-[8px] sm:text-[9px] text-white drop-shadow-[1px_1px_0px_#2C3E50] leading-relaxed">
+          혼저옵서예 · 감수광! JEJU 2027 ★
         </p>
       </div>
     </footer>
@@ -393,45 +447,26 @@
 
   <script>
     const DAY_KEYS = ["1/13", "1/14", "1/15", "1/16"];
+    const TAB_ORDER = ["行前", "1/13", "1/14", "1/15", "1/16"];
+    const WEATHER_MODES = [
+      { key: "snow", icon: "❄️", particles: ["❄️", "🍊", "⭐"], label: "漢拏山初雪模式！❄️" },
+      { key: "blizzard", icon: "🌨️", particles: ["❄️", "❅", "💨"], label: "1100高地飄雪警報！🌨️" },
+      { key: "camellia", icon: "🌺", particles: ["🌺", "🌸", "🍊"], label: "山茶花之丘盛開中！🌺" }
+    ];
+    let weatherIdx = 0;
 
     const TRIP_DATA = {
       "行前": {
         stageCode: "PREPARE",
         stageTitle: "行前準備 & 重要票券",
         flights: [
-          {
-            type: "OUTBOUND FLIGHT 🛫",
-            badgeColor: "bg-[#68C3FF]",
-            code: "ZE886",
-            time: "03:05 - 06:05",
-            route: "TPE 台北 ➔ CJU 濟州"
-          },
-          {
-            type: "INBOUND FLIGHT 🛬",
-            badgeColor: "bg-[#FF9F43]",
-            code: "ZE885",
-            time: "22:40 - 00:05",
-            route: "CJU 濟州 ➔ TPE 台北"
-          }
+          { type: "OUTBOUND FLIGHT 🛫", badgeColor: "bg-[#68C3FF]", code: "ZE886", time: "03:05 - 06:05", route: "TPE 台北 ➔ CJU 濟州" },
+          { type: "INBOUND FLIGHT 🛬", badgeColor: "bg-[#FF9F43]", code: "ZE885", time: "22:40 - 00:05", route: "CJU 濟州 ➔ TPE 台北" }
         ],
-        hotel: {
-          name: "Jeju D-SPHERE Hotel",
-          krName: "제주 디스피어 호텔",
-          mapUrl: "https://naver.me/5u9kslt6"
-        },
+        hotel: { name: "Jeju D-SPHERE Hotel", krName: "제주 디스피어 호텔", mapUrl: "https://naver.me/5u9kslt6" },
         jejuPass: [
-          {
-            id: "pass-1",
-            name: "史努比花園",
-            krName: "스누피가든",
-            mapUrl: "https://naver.me/502MzmiO"
-          },
-          {
-            id: "pass-2",
-            name: "戈本達爾柑橘農場",
-            krName: "곱은달감귤농장",
-            mapUrl: "https://naver.me/Fk73OJsG"
-          }
+          { id: "pass-1", name: "史努比花園", krName: "스누피가든", mapUrl: "https://naver.me/502MzmiO" },
+          { id: "pass-2", name: "戈本達爾柑橘農場", krName: "곱은달감귤농장", mapUrl: "https://naver.me/Fk73OJsG" }
         ],
         defaultChecklist: [
           { id: "prep-passport", label: "護照正本（效期需 6 個月以上）" },
@@ -489,21 +524,15 @@
           { id: "d3-4", time: "13:30", title: "Osulloc 茶博物館 오설록 티뮤지엄", note: "", hours: "09:00-18:00", drive: "2m", mapUrl: "https://naver.me/5uIYATBA", subItems: [] },
           {
             id: "d3-5", time: "14:30", title: "1100고지", note: "看雪", hours: "", drive: "38m", mapUrl: "https://naver.me/FV7YUbjQ",
-            subItems: [
-              { id: "d3-5-s1", title: "御里牧 어리목", note: "看雪", hours: "", drive: "38m", mapUrl: "https://naver.me/xv3es3lw" }
-            ]
+            subItems: [{ id: "d3-5-s1", title: "御里牧 어리목", note: "看雪", hours: "", drive: "38m", mapUrl: "https://naver.me/xv3es3lw" }]
           },
           {
             id: "d3-6", time: "16:00", title: "OLIVEYOUNG TOWN", note: "", hours: "10:00-22:00", drive: "34m", mapUrl: "https://naver.me/GGG2xKBL",
-            subItems: [
-              { id: "d3-6-s1", title: "MUSINSA", note: "", hours: "10:30-21:00", drive: "", mapUrl: "https://naver.me/FM97fmOR" }
-            ]
+            subItems: [{ id: "d3-6-s1", title: "MUSINSA", note: "", hours: "10:30-21:00", drive: "", mapUrl: "https://naver.me/FM97fmOR" }]
           },
           {
             id: "d3-7", time: "17:00", title: "EPT", note: "", hours: "11:30-23:00", drive: "10m", mapUrl: "https://naver.me/FLEySsXp",
-            subItems: [
-              { id: "d3-7-s1", title: "Mandarin Island 만다린아일랜드 제주점", note: "香水", hours: "14:00-21:00", drive: "", mapUrl: "https://naver.me/xI18d0hc" }
-            ]
+            subItems: [{ id: "d3-7-s1", title: "Mandarin Island 만다린아일랜드 제주점", note: "香水", hours: "14:00-21:00", drive: "", mapUrl: "https://naver.me/xI18d0hc" }]
           },
           { id: "d3-8", time: "18:00", title: "豚舍豚 돈사돈", note: "烤肉", hours: "12:00-22:00", drive: "28m", mapUrl: "https://naver.me/GoD7LW5G", subItems: [] },
           { id: "d3-9", time: "19:00", title: "飯店", note: "", hours: "", drive: "", mapUrl: "https://naver.me/5u9kslt6", subItems: [] }
@@ -582,9 +611,8 @@
       const ctx = getAudioCtx();
       if (!ctx || !sfxEnabled) return;
       const now = ctx.currentTime;
-      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-      notes.forEach((n, idx) => {
-        playTone(n, "square", now + idx * 0.09, idx === notes.length - 1 ? 0.35 : 0.08, 0.07);
+      [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((n, idx) => {
+        playTone(n, "square", now + idx * 0.09, idx === 5 ? 0.35 : 0.08, 0.07);
       });
     }
 
@@ -594,6 +622,16 @@
       localStorage.setItem("jeju2027_sfx", sfxEnabled ? "on" : "off");
       document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔊" : "🔇";
       if (sfxEnabled) playCoinSound();
+    }
+
+    function spawnFloatingScore(x, y, text = "+100 🍊") {
+      const el = document.createElement("div");
+      el.className = "floating-score";
+      el.textContent = text;
+      el.style.left = `${Math.min(window.innerWidth - 48, Math.max(48, x))}px`;
+      el.style.top = `${y - 12}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 860);
     }
 
     function spawnPixelBurst(x, y, emojis = ["🍊", "⭐", "❄️", "🌺"], count = 8) {
@@ -606,7 +644,7 @@
         document.body.appendChild(el);
 
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const speed = 45 + Math.random() * 55;
+        const speed = 42 + Math.random() * 52;
         const vx = Math.cos(angle) * speed;
         const vy = Math.sin(angle) * speed - 35;
 
@@ -621,15 +659,39 @@
       }
     }
 
-    document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a") || e.target.closest("button") || e.target.closest("input")) return;
-      spawnPixelBurst(e.clientX, e.clientY, ["✨", "❄"], 2);
-    });
+    function rebuildWeatherFlakes() {
+      document.querySelectorAll(".snow-flake").forEach(n => n.remove());
+      const mode = WEATHER_MODES[weatherIdx];
+      const count = mode.key === "blizzard" ? 22 : 10;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snow-flake";
+        flake.textContent = mode.particles[i % mode.particles.length];
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${10 + Math.random() * 9}px`;
+        flake.style.animationDuration = `${(mode.key === "blizzard" ? 3.5 : 6.5) + Math.random() * 5}s`;
+        flake.style.animationDelay = `${Math.random() * 4}s`;
+        document.body.appendChild(flake);
+      }
+    }
+
+    function cycleWeather(event) {
+      if (event) event.stopPropagation();
+      weatherIdx = (weatherIdx + 1) % WEATHER_MODES.length;
+      const mode = WEATHER_MODES[weatherIdx];
+      document.body.classList.remove("weather-blizzard", "weather-camellia");
+      if (mode.key === "blizzard") document.body.classList.add("weather-blizzard");
+      if (mode.key === "camellia") document.body.classList.add("weather-camellia");
+      document.getElementById("weather-icon").textContent = mode.icon;
+      rebuildWeatherFlakes();
+      playBumpSound();
+      showDioramaBubble(mode.label);
+    }
 
     const MASCOT_LINES = {
       hareubang: [
         "혼저옵서예！歡迎來到濟州島！🗿",
-        "摸摸石頭爺爺的鼻子會有好運喔！✨",
+        "감수광！祝一路順風～✨",
         "記得帶台灣駕照＋國際駕照取車！🚗"
       ],
       tree: [
@@ -648,7 +710,7 @@
       const slot = document.getElementById("diorama-bubble-slot");
       if (!slot) return;
       slot.innerHTML = `
-        <div class="jeju-speech-bubble absolute top-2 left-1/2 bg-[#FFFDF7] border-2 border-[#2C3E50] shadow-[2px_2px_0px_#2C3E50] px-2.5 py-1 rounded text-[11px] font-bold text-[#2C3E50] whitespace-nowrap z-20">
+        <div class="jeju-speech-bubble absolute top-2 left-1/2 bg-[#FFFDF7] border-2 border-[#2C3E50] shadow-[2px_2px_0px_#2C3E50] px-2.5 py-1 rounded text-[11px] font-bold text-[#2C3E50] whitespace-nowrap max-w-[88vw] overflow-hidden text-ellipsis z-20">
           ${esc(text)}
         </div>
       `;
@@ -660,13 +722,22 @@
       const cy = rect.top + rect.height / 2;
       if (type === "tree") {
         playCoinSound();
-        spawnPixelBurst(cx, cy, ["🍊", "🍊", "🍃", "+100"], 7);
+        spawnPixelBurst(cx, cy, ["🍊", "🍊", "🍃"], 7);
+        spawnFloatingScore(cx, cy, "+100 🍊");
       } else {
         playBumpSound();
         spawnPixelBurst(cx, cy, ["⭐", "❄️", "🌺"], 6);
+        spawnFloatingScore(cx, cy, "혼저옵서예!");
       }
       const pool = MASCOT_LINES[type] || MASCOT_LINES.hareubang;
       showDioramaBubble(pool[Math.floor(Math.random() * pool.length)]);
+    }
+
+    function tapHaenyeo(event) {
+      playCoinSound();
+      const rect = event.currentTarget.getBoundingClientRect();
+      spawnPixelBurst(rect.left + rect.width / 2, rect.top, ["🤿", "🫧", "🌊"], 7);
+      showDioramaBubble("海女姐姐採到新鮮海膽啦！🫧");
     }
 
     function hitHeaderMysteryBlock(event) {
@@ -678,9 +749,11 @@
       }
       playCoinSound();
       const rect = event.currentTarget.getBoundingClientRect();
-      spawnPixelBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["🍊", "❄️", "⭐", "🪙"], 10);
-      const pool = MASCOT_LINES.qblock;
-      showDioramaBubble(pool[Math.floor(Math.random() * pool.length)]);
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      spawnPixelBurst(cx, cy, ["🍊", "❄️", "⭐", "🪙"], 10);
+      spawnFloatingScore(cx, cy, "+200 ⭐");
+      showDioramaBubble(MASCOT_LINES.qblock[Math.floor(Math.random() * MASCOT_LINES.qblock.length)]);
     }
 
     const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v3";
@@ -715,12 +788,7 @@
         TRIP_DATA[dayKey].items.forEach(item => {
           total++;
           if (completedMap[item.id]) done++;
-          if (item.subItems) {
-            item.subItems.forEach(sub => {
-              total++;
-              if (completedMap[sub.id]) done++;
-            });
-          }
+          if (item.subItems) item.subItems.forEach(sub => { total++; if (completedMap[sub.id]) done++; });
         });
       });
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
@@ -734,11 +802,7 @@
 
     function esc(str) {
       if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function isDayCleared(dayKey) {
@@ -746,17 +810,13 @@
       if (!data || !data.items) return false;
       for (const item of data.items) {
         if (!completedMap[item.id]) return false;
-        if (item.subItems) {
-          for (const sub of item.subItems) {
-            if (!completedMap[sub.id]) return false;
-          }
-        }
+        if (item.subItems) for (const sub of item.subItems) if (!completedMap[sub.id]) return false;
       }
       return true;
     }
 
     function updateTabStyles() {
-      const positions = { "行前": "16%", "1/13": "31%", "1/14": "46%", "1/15": "61%", "1/16": "74%" };
+      const positions = { "行前": "14%", "1/13": "30%", "1/14": "47%", "1/15": "63%", "1/16": "76%" };
       const tourist = document.getElementById("pixel-tourist");
       if (tourist && positions[currentDay]) tourist.style.left = positions[currentDay];
 
@@ -778,28 +838,28 @@
 
       const flightsHtml = data.flights.map(f => `
         <div class="pixel-box bg-[#FFFDF7] p-3">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-pixel-en text-[10px] px-2 py-1 ${f.badgeColor} border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">${esc(f.type)}</span>
-            <span class="font-pixel-en text-xs sm:text-sm font-bold text-[#2C3E50] bg-yellow-200 px-2 py-0.5 border border-[#2C3E50] rounded">${esc(f.code)}</span>
+          <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <span class="font-pixel-en text-[9px] sm:text-[10px] px-2 py-1 ${f.badgeColor} border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">${esc(f.type)}</span>
+            <span class="font-pixel-en text-[11px] sm:text-sm font-bold text-[#2C3E50] bg-yellow-200 px-2 py-0.5 border border-[#2C3E50] rounded">${esc(f.code)}</span>
           </div>
-          <div class="flex items-center justify-between text-sm sm:text-base font-bold text-slate-800 mt-1">
+          <div class="flex items-center justify-between gap-2 text-sm sm:text-base font-bold text-slate-800 mt-1 flex-wrap">
             <span>${esc(f.route)}</span>
-            <span class="font-pixel-en text-xs text-blue-700">${esc(f.time)}</span>
+            <span class="font-pixel-en text-[10px] sm:text-xs text-blue-700">${esc(f.time)}</span>
           </div>
         </div>
       `).join("");
 
       const passHtml = data.jejuPass.map(p => `
-        <div class="flex items-center justify-between bg-orange-50 border-2 border-[#2C3E50] rounded p-2.5">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">🎟️</span>
-            <div>
-              <div class="font-bold text-sm sm:text-base text-[#2C3E50]">${esc(p.name)}</div>
-              <div class="text-xs text-slate-600">${esc(p.krName)}</div>
+        <div class="flex items-center justify-between gap-2 bg-orange-50 border-2 border-[#2C3E50] rounded p-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg shrink-0">🎟️</span>
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-base text-[#2C3E50] break-words">${esc(p.name)}</div>
+              <div class="text-xs text-slate-600 break-words">${esc(p.krName)}</div>
             </div>
           </div>
           <a href="${esc(p.mapUrl)}" target="_blank" rel="noopener noreferrer"
-             class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-3 py-2 flex items-center gap-1 shrink-0">
+             class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-2.5 py-2 flex items-center gap-1 shrink-0">
             <span>導航</span><span>🧭</span>
           </a>
         </div>
@@ -821,30 +881,30 @@
       }).join("");
 
       return `
-        <div class="pixel-box bg-[#58D68D] text-[#2C3E50] p-3 flex items-center justify-between">
-          <div>
+        <div class="pixel-box bg-[#58D68D] text-[#2C3E50] p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <div class="font-pixel-en text-[10px] text-slate-800">${esc(data.stageCode)}</div>
             <h2 class="font-lixian text-base sm:text-lg font-bold tracking-wide">${esc(data.stageTitle)}</h2>
           </div>
-          <span class="text-2xl">🎒</span>
+          <span class="text-2xl shrink-0">🎒</span>
         </div>
-        <section class="space-y-2.5"><div class="px-1"><span class="font-pixel-en text-xs text-[#2C3E50] font-bold">✈️ FLIGHT TICKETS</span></div>${flightsHtml}</section>
-        <section class="pixel-box bg-[#FFFDF7] p-3.5">
+        <section class="space-y-2.5"><div class="px-1"><span class="font-pixel-en text-[11px] sm:text-xs text-[#2C3E50] font-bold">✈️ FLIGHT TICKETS</span></div>${flightsHtml}</section>
+        <section class="pixel-box bg-[#FFFDF7] p-3">
           <div class="flex items-center justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <span class="inline-block font-pixel-en text-[9px] bg-purple-200 border border-[#2C3E50] px-2 py-0.5 rounded text-[#2C3E50] mb-1.5">🏨 HOTEL</span>
-              <h3 class="font-bold text-base sm:text-lg text-[#2C3E50]">${esc(data.hotel.name)}</h3>
-              <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">${esc(data.hotel.krName)}</p>
+              <h3 class="font-bold text-base sm:text-lg text-[#2C3E50] break-words">${esc(data.hotel.name)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5 break-words">${esc(data.hotel.krName)}</p>
             </div>
-            <a href="${esc(data.hotel.mapUrl)}" target="_blank" rel="noopener noreferrer" class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs sm:text-sm px-3 py-2.5 flex items-center gap-1 shrink-0"><span>導航</span><span>🧭</span></a>
+            <a href="${esc(data.hotel.mapUrl)}" target="_blank" rel="noopener noreferrer" class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-2 flex items-center gap-1 shrink-0"><span>導航</span><span>🧭</span></a>
           </div>
         </section>
-        <section class="pixel-box bg-[#FFFDF7] p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between"><span class="font-pixel-en text-xs font-bold text-[#E67E22]">🍊 JEJU PASS </span><span class="text-xs font-bold text-slate-500">已包含門票</span></div>
+        <section class="pixel-box bg-[#FFFDF7] p-3 space-y-2.5">
+          <div class="flex items-center justify-between"><span class="font-pixel-en text-[11px] sm:text-xs font-bold text-[#E67E22]">🍊 JEJU PASS</span><span class="text-xs font-bold text-slate-500">已包含門票</span></div>
           <div class="space-y-2">${passHtml}</div>
         </section>
-        <section class="pixel-box bg-[#FFFDF7] p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between"><span class="font-pixel-en text-xs font-bold text-[#2C3E50]">🍄 ITEM INVENTORY</span><span class="text-xs font-bold text-emerald-700">點擊收集道具</span></div>
+        <section class="pixel-box bg-[#FFFDF7] p-3 space-y-2.5">
+          <div class="flex items-center justify-between"><span class="font-pixel-en text-[11px] sm:text-xs font-bold text-[#2C3E50]">🍄 ITEM INVENTORY</span><span class="text-xs font-bold text-emerald-700">點擊收集道具</span></div>
           <div class="space-y-2">${checklistHtml}</div>
           <form onsubmit="addCustomPrep(event)" class="flex gap-2 pt-2 border-t-2 border-dashed border-slate-300">
             <input id="custom-prep-input" type="text" placeholder="新增行前必帶物品..." class="flex-1 min-w-0 px-2.5 py-2 text-sm border-2 border-[#2C3E50] rounded bg-white focus:outline-none focus:bg-amber-50">
@@ -858,22 +918,22 @@
       if (!hasDetails(item)) return "";
       const chips = [];
       if (item.note && item.note.trim()) {
-        chips.push(`<div class="flex items-start gap-2 bg-amber-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm leading-none mt-0.5">⭐</span><div><span class="text-[11px] font-bold text-orange-800 block">亮點 / 備註</span><span class="text-sm font-bold text-[#2C3E50]">${esc(item.note)}</span></div></div>`);
+        chips.push(`<div class="flex items-start gap-2 bg-amber-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm leading-none mt-0.5">⭐</span><div class="min-w-0"><span class="text-[11px] font-bold text-orange-800 block">亮點 / 備註</span><span class="text-sm font-bold text-[#2C3E50] break-words">${esc(item.note)}</span></div></div>`);
       }
       if (item.hours && item.hours.trim()) {
-        chips.push(`<div class="flex items-center gap-1.5 bg-sky-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm">🕒</span><div><span class="text-[11px] font-bold text-sky-800 block">營業時間</span><span class="font-pixel-en text-[10px] font-bold text-[#2C3E50]">${esc(item.hours)}</span></div></div>`);
+        chips.push(`<div class="flex items-center gap-1.5 bg-sky-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm">🕒</span><div class="min-w-0"><span class="text-[11px] font-bold text-sky-800 block">營業時間</span><span class="font-pixel-en text-[10px] font-bold text-[#2C3E50] break-all">${esc(item.hours)}</span></div></div>`);
       }
       if (item.drive && item.drive.trim()) {
-        chips.push(`<div class="flex items-center gap-1.5 bg-emerald-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm">🚗</span><div><span class="text-[11px] font-bold text-emerald-800 block">預估車程</span><span class="font-pixel-en text-[10px] font-bold text-[#2C3E50]">${esc(item.drive)}</span></div></div>`);
+        chips.push(`<div class="flex items-center gap-1.5 bg-emerald-100 border border-[#2C3E50] rounded px-2.5 py-1.5"><span class="text-sm">🚗</span><div class="min-w-0"><span class="text-[11px] font-bold text-emerald-800 block">預估車程</span><span class="font-pixel-en text-[10px] font-bold text-[#2C3E50]">${esc(item.drive)}</span></div></div>`);
       }
       return `<div id="drawer-${item.id}" class="details-drawer ${isOpen ? 'open' : ''}"><div class="details-inner"><div class="pt-2.5 mt-2.5 border-t-2 border-dashed border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-2">${chips.join("")}</div></div></div>`;
     }
 
     function renderNavButton(mapUrl) {
       if (mapUrl && mapUrl.trim()) {
-        return `<a href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); playWarpSound();" title="開啟 Naver Map 導航" class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-2.5 py-2 flex items-center gap-1 shrink-0"><span>導航</span><span>🧭</span></a>`;
+        return `<a href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); playWarpSound();" title="開啟 Naver Map 導航" class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-2 sm:px-2.5 py-2 flex items-center gap-1 shrink-0"><span>導航</span><span>🧭</span></a>`;
       }
-      return `<span class="px-2 py-1.5 text-[10px] font-pixel-en text-slate-400 border border-dashed border-slate-300 rounded shrink-0 select-none">--</span>`;
+      return `<span class="px-1.5 py-1.5 text-[10px] font-pixel-en text-slate-400 border border-dashed border-slate-300 rounded shrink-0 select-none">--</span>`;
     }
 
     function renderSubItem(sub) {
@@ -882,18 +942,18 @@
       const isExpanded = expandedSet.has(sub.id);
       return `
         <div onclick="${detailsExist ? `toggleExpand('${sub.id}', event)` : ''}"
-             class="mt-2.5 ml-2 sm:ml-4 pl-2.5 border-l-4 border-[#FF9F43] rounded-r-md p-2.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'bg-[#EAFAF1]' : 'bg-orange-50/85 hover:bg-orange-100/75'} border-2 border-[#2C3E50]">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0 flex-1">
-              <span class="font-pixel-en text-xs text-[#E67E22] font-bold shrink-0">└─</span>
+             class="mt-2 ml-1 sm:ml-3 pl-2 border-l-4 border-[#FF9F43] rounded-r-md p-2 sm:p-2.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'bg-[#EAFAF1]' : 'bg-orange-50/85 hover:bg-orange-100/75'} border-2 border-[#2C3E50]">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+              <span class="font-pixel-en text-[10px] text-[#E67E22] font-bold shrink-0">└─</span>
               <button type="button" onclick="toggleComplete('${sub.id}', event)" aria-label="標記子行程完成" class="w-6 h-6 shrink-0 rounded-full border-2 border-[#2C3E50] flex items-center justify-center text-xs transition-transform active:scale-90 ${isDone ? 'bg-[#FACC15] text-[#2C3E50] shadow-[1px_1px_0px_#2C3E50]' : 'bg-white text-slate-300'}">${isDone ? '★' : '●'}</button>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="inline-block text-[11px] font-bold bg-orange-200 border border-[#2C3E50] px-1.5 py-0.2 rounded text-[#2C3E50]">順遊</span>
-                  <span class="item-title font-bold text-sm sm:text-base text-[#2C3E50] break-words ${isDone ? 'line-through text-slate-400' : ''}">${esc(sub.title)}</span>
+                <div class="flex items-center gap-1 flex-wrap">
+                  <span class="inline-block text-[10px] font-bold bg-orange-200 border border-[#2C3E50] px-1.5 rounded text-[#2C3E50]">順遊</span>
+                  <span class="item-title font-bold text-sm text-[#2C3E50] break-words ${isDone ? 'line-through text-slate-400' : ''}">${esc(sub.title)}</span>
                   ${detailsExist ? `<span id="badge-${sub.id}" class="q-block inline-flex items-center justify-center px-1.5 py-0.5 font-pixel-en text-[9px] text-[#2C3E50]">${isExpanded ? '▲' : '?'}</span>` : ''}
                 </div>
-                ${sub.note && !isExpanded ? `<p class="text-xs font-bold text-[#E67E22] mt-0.5 truncate">★ ${esc(sub.note)}</p>` : ''}
+                ${sub.note && !isExpanded ? `<p class="text-xs font-bold text-[#E67E22] mt-0.5 break-words">★ ${esc(sub.note)}</p>` : ''}
               </div>
             </div>
             ${renderNavButton(sub.mapUrl)}
@@ -924,18 +984,18 @@
 
         return `
           <article onclick="${detailsExist ? `toggleExpand('${item.id}', event)` : ''}"
-                   class="pixel-box p-3 sm:p-3.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'card-completed' : 'bg-[#FFFDF7] hover:bg-amber-50/60'}">
+                   class="pixel-box p-2.5 sm:p-3.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'card-completed' : 'bg-[#FFFDF7] hover:bg-amber-50/60'}">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+              <div class="flex items-start sm:items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                 <button type="button" onclick="toggleComplete('${item.id}', event)" aria-label="標記行程完成" class="mt-0.5 sm:mt-0 w-7 h-7 shrink-0 rounded-full border-2 border-[#2C3E50] flex items-center justify-center text-sm transition-transform active:scale-90 ${isDone ? 'bg-[#FACC15] text-[#2C3E50] shadow-[2px_2px_0px_#2C3E50]' : 'bg-white text-slate-300 hover:border-amber-500'}">${isDone ? '★' : '🪙'}</button>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                    <span class="font-pixel-en text-[10px] sm:text-xs px-2 py-0.5 bg-[#68C3FF] border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">${esc(item.time)}</span>
+                    <span class="font-pixel-en text-[9px] sm:text-xs px-2 py-0.5 bg-[#68C3FF] border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">${esc(item.time)}</span>
                     ${item.drive ? `<span class="font-pixel-en text-[9px] px-1.5 py-0.5 bg-emerald-100 border border-[#2C3E50] rounded text-emerald-900">🚗${esc(item.drive)}</span>` : ''}
                     ${detailsExist ? `<span id="badge-${item.id}" class="q-block inline-flex items-center justify-center px-1.5 py-0.5 font-pixel-en text-[9px] text-[#2C3E50] font-bold" title="點擊展開備註">${isExpanded ? '▲' : '?'}</span>` : ''}
                   </div>
-                  <h3 class="item-title font-bold text-base sm:text-[18px] text-[#2C3E50] leading-snug break-words">${esc(item.title)}</h3>
-                  ${item.note && !isExpanded ? `<p class="text-xs sm:text-sm font-bold text-[#E67E22] mt-1 flex items-center gap-1"><span>★</span><span>${esc(item.note)}</span></p>` : ''}
+                  <h3 class="item-title font-bold text-[15px] sm:text-[18px] text-[#2C3E50] leading-snug break-words">${esc(item.title)}</h3>
+                  ${item.note && !isExpanded ? `<p class="text-xs sm:text-sm font-bold text-[#E67E22] mt-1 flex items-center gap-1 break-words"><span>★</span><span>${esc(item.note)}</span></p>` : ''}
                 </div>
               </div>
               ${renderNavButton(item.mapUrl)}
@@ -948,16 +1008,16 @@
 
       return `
         <div class="pixel-box bg-[#FF9F43] text-[#2C3E50] p-3 flex items-center justify-between gap-2">
-          <div>
+          <div class="min-w-0">
             <div class="font-pixel-en text-[10px] text-amber-950">${esc(data.stageCode)}</div>
             <h2 class="font-lixian text-base sm:text-lg font-bold tracking-wide">${esc(data.stageTitle)}</h2>
           </div>
           ${allExpandableIds.length > 0 ? `<button type="button" onclick="toggleAllDetails('${dayKey}', ${anyClosed})" class="pixel-btn bg-[#FFFDF7] text-[#2C3E50] font-lixian text-xs sm:text-sm font-bold px-2.5 py-1.5 shrink-0">${anyClosed ? '全部展開 ▼' : '全部收合 ▲'}</button>` : ''}
         </div>
         ${dayCleared ? `<div class="pixel-box bg-[#FACC15] p-3 text-center animate-bounce"><div class="font-pixel-en text-xs text-[#2C3E50]">★ COURSE CLEAR! ★</div><div class="text-sm font-bold text-[#2C3E50] mt-0.5">恭喜完成 ${esc(dayKey)} 所有濟州島冒險任務！🍊🎉</div></div>` : ''}
-        <div class="flex items-center justify-between px-2 py-0.5 text-xs font-bold text-slate-700">
-          <span>💡 點擊 <span class="q-block px-1 font-pixel-en text-[9px]">?</span> 展開亮點/時間</span>
-          <span>點 🪙 打卡收集金幣</span>
+        <div class="flex items-center justify-between px-1.5 py-0.5 text-[11px] sm:text-xs font-bold text-slate-700 gap-2">
+          <span>💡 點 <span class="q-block px-1 font-pixel-en text-[9px]">?</span> 展開 · 左右滑動切日</span>
+          <span class="shrink-0">點 🪙 打卡</span>
         </div>
         <div class="space-y-3">${cardsHtml}</div>
       `;
@@ -1011,7 +1071,10 @@
         playCoinSound();
         if (event && event.currentTarget) {
           const rect = event.currentTarget.getBoundingClientRect();
-          spawnPixelBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["🍊", "⭐", "🌺", "❄️"], 9);
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          spawnPixelBurst(cx, cy, ["🍊", "⭐", "🌺", "❄️"], 9);
+          spawnFloatingScore(cx, cy, "+50 🪙");
         }
       } else {
         delete completedMap[itemId];
@@ -1045,8 +1108,28 @@
       renderApp();
     }
 
+    // 手機左右滑動切換天數
+    let touchStartX = 0, touchStartY = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        const idx = TAB_ORDER.indexOf(currentDay);
+        if (dx < 0 && idx < TAB_ORDER.length - 1) selectDay(TAB_ORDER[idx + 1]);
+        if (dx > 0 && idx > 0) selectDay(TAB_ORDER[idx - 1]);
+      }
+    }, { passive: true });
+
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔊" : "🔇";
+      rebuildWeatherFlakes();
       document.querySelectorAll(".stage-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           const day = btn.getAttribute("data-day");
