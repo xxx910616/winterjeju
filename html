@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2027 WINTER JEJU 🍊❄️ | Mario Pixel Travel Guide</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Pixel & Handwritten Pixel Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       粒線體 (Lixian / Cubic-11 Pixel Handwriting Font) + MARIO JEJU THEME
+       ========================================================================== */
+    @font-face {
+      font-family: '粒線體';
+      src: local('粒線體'), local('LixianFont'), local('Lixian'),
+           url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Cubic 11';
+      src: url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --sky-top: #68C3FF;
+      --sky-mid: #A8E0FF;
+      --sky-bottom: #EBF8FF;
+      --mint-meadow: #58D68D;
+      --mint-dark: #2ECC71;
+      --tangerine: #FF9F43;
+      --tangerine-dark: #E67E22;
+      --coin-gold: #FACC15;
+      --pixel-border: #2C3E50;
+      --card-bg: #FFFDF7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: '粒線體', 'LixianFont', 'Cubic 11', 'DotGothic16', sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
+      background-attachment: fixed;
+      color: var(--pixel-border);
+      min-height: 100vh;
+      overflow-x: hidden;
+      letter-spacing: 0.03em;
+    }
+
+    /* Pixel Typography Helpers */
+    .font-pixel-en {
+      font-family: 'Press Start 2P', '粒線體', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    .font-lixian {
+      font-family: '粒線體', 'LixianFont', 'Cubic 11', 'DotGothic16', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Crisp Pixel Borders & Hard Retro Shadows */
+    .pixel-box {
+      background-color: var(--card-bg);
+      border: 3px solid var(--pixel-border);
+      box-shadow: 4px 4px 0px var(--pixel-border);
+      border-radius: 6px;
+    }
+
+    .pixel-btn {
+      border: 2.5px solid var(--pixel-border);
+      box-shadow: 3px 3px 0px var(--pixel-border);
+      border-radius: 5px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--pixel-border);
+    }
+
+    /* Mario Question Block Styling */
+    .q-block {
+      background: linear-gradient(135deg, #FDE047 0%, #FACC15 60%, #EAB308 100%);
+      border: 2px solid var(--pixel-border);
+      box-shadow: inset -2px -2px 0px #CA8A04, inset 2px 2px 0px #FEF08A, 2px 2px 0px var(--pixel-border);
+      border-radius: 3px;
+    }
+
+    @keyframes blockBump {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-7px) scale(1.12); }
+      75% { transform: translateY(2px) scale(0.96); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .bump-anim {
+      animation: blockBump 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating Cloud & Snow Animation */
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+
+    @keyframes coinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes haenyeoSwim {
+      0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+      25% { transform: translateX(12px) translateY(-3px) rotate(-3deg); }
+      50% { transform: translateX(24px) translateY(1px) rotate(2deg); }
+      75% { transform: translateX(12px) translateY(-2px) rotate(-2deg); }
+    }
+
+    @keyframes waveShift {
+      0% { background-position-x: 0px; }
+      100% { background-position-x: 32px; }
+    }
+
+    @keyframes popToast {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, 0px) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+
+    .cloud-float { animation: floatCloud 6s ease-in-out infinite; }
+    .cloud-float-slow { animation: floatCloud 9s ease-in-out infinite reverse; }
+    .coin-anim { animation: coinBounce 1.6s ease-in-out infinite; }
+    .haenyeo-swim { animation: haenyeoSwim 5.5s ease-in-out infinite; }
+
+    /* Speech Bubble Pop */
+    .jeju-speech-bubble {
+      animation: popToast 2.4s ease forwards;
+      pointer-events: none;
+    }
+
+    /* Completed Itinerary Card State */
+    .card-completed {
+      background-color: #EAFAF1 !important;
+      border-color: #27AE60 !important;
+    }
+
+    .card-completed .item-title {
+      text-decoration: line-through;
+      color: #7F8C8D;
+    }
+
+    /* Smooth Accordion Drawer */
+    .details-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease-out;
+    }
+
+    .details-drawer.open {
+      grid-template-rows: 1fr;
+    }
+
+    .details-inner {
+      overflow: hidden;
+    }
+
+    /* Pixel Ocean Waves & Mint Meadow Footer */
+    .jeju-ocean-waves {
+      height: 14px;
+      background-color: #38BDF8;
+      background-image: radial-gradient(circle at 8px 14px, transparent 8px, #E0F2FE 8px, #E0F2FE 10px, #0284C7 10px);
+      background-size: 16px 14px;
+      animation: waveShift 1.8s linear infinite;
+      border-top: 3px solid var(--pixel-border);
+    }
+
+    .mario-grass-strip {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #58D68D 0px,
+        #58D68D 12px,
+        #2ECC71 12px,
+        #2ECC71 24px
+      );
+      border-top: 3px solid var(--pixel-border);
+    }
+
+    .mario-ground {
+      background-color: #D97706;
+      background-image: 
+        linear-gradient(45deg, #B45309 25%, transparent 25%), 
+        linear-gradient(-45deg, #B45309 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #B45309 75%), 
+        linear-gradient(-45deg, transparent 75%, #B45309 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-top: 3px solid var(--pixel-border);
+    }
+
+    /* Particle Layer */
+    .pixel-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 16px;
+      will-change: transform, opacity;
+    }
+
+    /* Mini Tourist Character Runner */
+    #pixel-tourist {
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="pb-16 relative font-lixian">
+
+  <!-- Decorative Pixel Clouds & Gentle Snowflakes Background Layer -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-90" aria-hidden="true">
+    <svg class="cloud-float absolute top-5 left-3 w-24 h-12" viewBox="0 0 24 12" fill="none">
+      <rect x="6" y="2" width="10" height="2" fill="#FFFFFF"/>
+      <rect x="4" y="4" width="16" height="2" fill="#FFFFFF"/>
+      <rect x="2" y="6" width="20" height="4" fill="#FFFFFF"/>
+      <rect x="4" y="10" width="16" height="1" fill="#BAE6FD"/>
+    </svg>
+    <svg class="cloud-float-slow absolute top-14 right-4 w-28 h-14" viewBox="0 0 24 12" fill="none">
+      <rect x="8" y="1" width="8" height="2" fill="#FFFFFF"/>
+      <rect x="4" y="3" width="15" height="3" fill="#FFFFFF"/>
+      <rect x="1" y="6" width="22" height="4" fill="#FFFFFF"/>
+      <rect x="3" y="10" width="18" height="1" fill="#BAE6FD"/>
+    </svg>
+    <div class="absolute top-28 left-1/4 text-white/75 text-xs animate-pulse">❄</div>
+    <div class="absolute top-40 right-1/4 text-white/80 text-sm animate-bounce">❄</div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-xl mx-auto px-3 pt-3">
+
+    <!-- ========================================================================
+         INTERACTIVE JEJU ISLAND + MARIO PIXEL DIORAMA HEADER
+         ======================================================================== -->
+    <header class="pixel-box bg-[#FFFDF7] p-3 mb-3 relative overflow-hidden">
+      <!-- Top HUD Status Bar + SFX Toggle -->
+      <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-700 mb-2 pb-1.5 border-b-2 border-dashed border-slate-300">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-2.5 h-2.5 bg-[#FF9F43] border border-[#2C3E50]"></span>
+          <span class="font-pixel-en text-[10px]">WORLD: JEJU</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="hud-progress-text" class="text-emerald-700 font-bold">CLEAR: 0%</span>
+          <span class="coin-anim inline-block text-sm leading-none">🍊</span>
+          <!-- 8-bit Sound Toggle Button -->
+          <button id="sfx-toggle-btn" type="button" onclick="toggleSound(event)"
+                  title="切換 8-bit 音效"
+                  class="pixel-btn bg-amber-100 hover:bg-amber-200 px-2 py-0.5 text-[11px] font-bold text-slate-800 flex items-center gap-1">
+            <span id="sfx-icon">🔊</span>
+            <span class="hidden sm:inline text-[10px]">SFX</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Title + Interactive Question Block -->
+      <div class="flex items-center justify-between gap-2 relative z-10">
+        <div>
+          <h1 class="font-pixel-en text-sm sm:text-lg text-[#2C3E50] leading-snug tracking-tight">
+            2027 WINTER JEJU <span class="inline-block">🍊❄️</span>
+          </h1>
+          <p class="font-lixian text-sm sm:text-base text-[#E67E22] font-bold mt-0.5">
+            ★ TSAI＆PEI's TRIP ★
+          </p>
+        </div>
+
+        <!-- Interactive ? Mystery Block -->
+        <button type="button" id="header-q-block" onclick="hitHeaderMysteryBlock(event)"
+                title="點擊敲擊問號磚塊！"
+                class="q-block w-12 h-12 flex flex-col items-center justify-center shrink-0 cursor-pointer active:scale-95">
+          <span class="font-pixel-en text-base text-[#2C3E50] leading-none">?</span>
+          <span class="text-[10px] font-bold text-[#2C3E50] mt-0.5">敲我</span>
+        </button>
+      </div>
+
+      <!-- ======================================================================
+           MINI INTERACTIVE JEJU PIXEL SCENE (Hallasan + Dol Hareubang + Tangerine Tree)
+           ====================================================================== -->
+      <div class="mt-3 relative h-24 rounded-md border-2 border-[#2C3E50] bg-gradient-to-b from-[#87CEFA] via-[#CBEBFF] to-[#E8F8F5] overflow-hidden select-none">
+        
+        <!-- Snow-capped Hallasan Mountain (漢拏山) SVG -->
+        <svg class="absolute bottom-3 left-1/2 -translate-x-1/2 w-56 h-20 pointer-events-none" viewBox="0 0 64 24" fill="none">
+          <!-- Mountain Base -->
+          <polygon points="4,24 24,5 40,5 60,24" fill="#5D6D7E"/>
+          <polygon points="8,24 25,6 39,6 56,24" fill="#7F8C8D"/>
+          <!-- Baengnokdam Crater & Snow Cap -->
+          <polygon points="20,9 24,5 32,7 40,5 44,9 38,11 32,9 26,11" fill="#FFFFFF"/>
+          <rect x="27" y="5" width="10" height="2" fill="#D6EAF8"/>
+        </svg>
+
+        <!-- Interactive Dol Hareubang (石頭爺爺 with Cute Orange Beanie!) -->
+        <button type="button" onclick="interactMascot('hareubang', event)"
+                title="點擊跟石頭爺爺打招呼！"
+                class="absolute bottom-3 left-3 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+          <svg class="w-11 h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 20" fill="none">
+            <!-- Tangerine Beanie Hat -->
+            <rect x="7" y="0" width="2" height="1" fill="#27AE60"/>
+            <rect x="4" y="1" width="8" height="3" fill="#FF9F43"/>
+            <rect x="3" y="3" width="10" height="1" fill="#E67E22"/>
+            <!-- Basalt Stone Face -->
+            <rect x="4" y="4" width="8" height="6" fill="#566573"/>
+            <!-- Big Cute Eyes -->
+            <rect x="5" y="5" width="2" height="2" fill="#FFFFFF"/>
+            <rect x="9" y="5" width="2" height="2" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="1" height="1" fill="#1C2833"/>
+            <rect x="10" y="6" width="1" height="1" fill="#1C2833"/>
+            <!-- Big Nose -->
+            <rect x="7" y="6" width="2" height="3" fill="#2C3E50"/>
+            <!-- Body & Hands -->
+            <rect x="3" y="10" width="10" height="9" fill="#566573"/>
+            <rect x="4" y="12" width="3" height="3" fill="#808B96"/>
+            <rect x="9" y="13" width="3" height="3" fill="#808B96"/>
+          </svg>
+        </button>
+
+        <!-- Interactive Jeju Tangerine Tree (濟州橘子樹) -->
+        <button type="button" onclick="interactMascot('tree', event)"
+                title="點擊搖晃濟州橘子樹！"
+                class="absolute bottom-3 right-3 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+          <svg class="w-12 h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 18" fill="none">
+            <!-- Tree Crown -->
+            <rect x="4" y="1" width="8" height="2" fill="#2ECC71"/>
+            <rect x="2" y="3" width="12" height="6" fill="#27AE60"/>
+            <rect x="3" y="9" width="10" height="2" fill="#1E8449"/>
+            <!-- Bright Tangerines -->
+            <rect x="4" y="4" width="2" height="2" fill="#FF9F43"/>
+            <rect x="10" y="3" width="2" height="2" fill="#FF9F43"/>
+            <rect x="7" y="7" width="2" height="2" fill="#FACC15"/>
+            <rect x="11" y="8" width="2" height="2" fill="#FF9F43"/>
+            <!-- Trunk -->
+            <rect x="7" y="11" width="2" height="6" fill="#8D6E63"/>
+          </svg>
+        </button>
+
+        <!-- Controllable / Animated Mini Pixel Tourist Character walking on grass -->
+        <div id="pixel-tourist" style="left: 28%;" class="absolute bottom-3 pointer-events-none">
+          <svg class="w-7 h-8" viewBox="0 0 12 14" fill="none">
+            <!-- Tangerine Cap -->
+            <rect x="3" y="0" width="6" height="2" fill="#FF9F43"/>
+            <rect x="3" y="2" width="7" height="1" fill="#E67E22"/>
+            <!-- Face -->
+            <rect x="3" y="3" width="5" height="4" fill="#FDEBD0"/>
+            <rect x="6" y="4" width="1" height="1" fill="#2C3E50"/>
+            <!-- Mint Coat & Scarf -->
+            <rect x="2" y="7" width="7" height="4" fill="#58D68D"/>
+            <rect x="3" y="7" width="5" height="1" fill="#EF4444"/>
+            <!-- Boots -->
+            <rect x="3" y="11" width="2" height="3" fill="#2C3E50"/>
+            <rect x="6" y="11" width="2" height="3" fill="#2C3E50"/>
+          </svg>
+        </div>
+
+        <!-- Camellia Flowers (山茶花) & Meadow Ground Strip -->
+        <div class="absolute bottom-0 inset-x-0 h-3 bg-[#58D68D] border-t-2 border-[#2C3E50] flex items-center justify-around px-8">
+          <span class="text-[9px] leading-none">🌺</span>
+          <span class="text-[9px] leading-none">🌼</span>
+          <span class="text-[9px] leading-none">🌺</span>
+        </div>
+
+        <!-- Floating Speech Bubble Container -->
+        <div id="diorama-bubble-slot"></div>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         STICKY STAGE SELECTOR TABS (D-0 to D-4)
+         ======================================================================== -->
+    <nav class="sticky top-2 z-30 mb-4 bg-[#EBF8FF]/95 backdrop-blur-sm p-1.5 rounded-lg border-2 border-[#2C3E50] shadow-[3px_3px_0px_#2C3E50]" aria-label="行程天數切換">
+      <div class="grid grid-cols-5 gap-1.5" id="stage-tabs">
+        <button data-day="D-0" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">D-0</span>
+          <span class="font-lixian text-xs font-bold mt-0.5">ITEM</span>
+        </button>
+        <button data-day="D-1" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">D-1</span>
+          <span class="font-lixian text-xs font-bold mt-0.5">DAY 1</span>
+        </button>
+        <button data-day="D-2" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">D-2</span>
+          <span class="font-lixian text-xs font-bold mt-0.5">DAY 2</span>
+        </button>
+        <button data-day="D-3" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">D-3</span>
+          <span class="font-lixian text-xs font-bold mt-0.5">DAY 3</span>
+        </button>
+        <button data-day="D-4" class="stage-tab pixel-btn py-2 px-1 flex flex-col items-center justify-center bg-white text-[#2C3E50]">
+          <span class="font-pixel-en text-[10px] sm:text-xs font-bold">D-4</span>
+          <span class="font-lixian text-xs font-bold mt-0.5">DAY 4</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================================
+         MAIN DYNAMIC STAGE CONTENT AREA
+         ======================================================================== -->
+    <main id="app-content" class="space-y-3">
+      <!-- Populated dynamically -->
+    </main>
+
+    <!-- ========================================================================
+         JEJU HAENYEO OCEAN + MARIO GROUND FOOTER
+         ======================================================================== -->
+    <footer class="mt-8 pt-4 relative">
+      <!-- Swimming Jeju Haenyeo (海女) & Orange Buoy (테왁) -->
+      <div class="relative h-9 px-4 flex items-end justify-between">
+        <div class="haenyeo-swim flex items-center gap-1.5 mb-[-4px] z-10">
+          <!-- Orange Buoy -->
+          <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#FF9F43] border-2 border-[#2C3E50]"></span>
+          <!-- Haenyeo Pixel Badge -->
+          <span class="bg-[#2C3E50] text-white text-[10px] px-2 py-0.5 rounded-full border border-white font-bold">
+            🤿 濟州海女出沒中
+          </span>
+        </div>
+
+        <!-- Mini Green Warp Pipe -->
+        <div class="flex flex-col items-center z-10">
+          <div class="w-12 h-3.5 bg-[#58D68D] border-2 border-[#2C3E50] rounded-xs"></div>
+          <div class="w-9 h-5 bg-[#2ECC71] border-x-2 border-[#2C3E50]"></div>
+        </div>
+      </div>
+
+      <!-- Animated Pixel Ocean Waves -->
+      <div class="jeju-ocean-waves"></div>
+      <!-- Mint Meadow Grass -->
+      <div class="mario-grass-strip"></div>
+      <!-- Mario Pixel Soil -->
+      <div class="mario-ground py-3 px-4 text-center">
+        <p class="font-pixel-en text-[9px] text-white drop-shadow-[1px_1px_0px_#2C3E50]">
+          혼저옵서예! HAVE A SUPER JEJU TRIP ★
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION DATA, 8-BIT AUDIO ENGINE & INTERACTIVE PARTICLE LOGIC
+       ========================================================================== -->
+  <script>
+    /**
+     * Exact Travel Data from User's Google Sheet
+     */
+    const TRIP_DATA = {
+      "D-0": {
+        stageCode: "PREPARE",
+        stageTitle: "行前準備 & 重要票券",
+        flights: [
+          {
+            type: "OUTBOUND FLIGHT 🛫",
+            badgeColor: "bg-[#68C3FF]",
+            code: "ZE886",
+            time: "03:05 - 06:05",
+            route: "TPE 台北 ➔ CJU 濟州"
+          },
+          {
+            type: "INBOUND FLIGHT 🛬",
+            badgeColor: "bg-[#FF9F43]",
+            code: "ZE885",
+            time: "22:40 - 00:05",
+            route: "CJU 濟州 ➔ TPE 台北"
+          }
+        ],
+        hotel: {
+          name: "Jeju D-SPHERE Hotel",
+          krName: "제주 디스피어 호텔",
+          mapUrl: "https://naver.me/5u9kslt6"
+        },
+        jejuPass: [
+          {
+            id: "pass-1",
+            name: "史努比花園",
+            krName: "스누피가든",
+            mapUrl: "https://naver.me/502MzmiO"
+          },
+          {
+            id: "pass-2",
+            name: "戈本達爾柑橘農場",
+            krName: "곱은달감귤농장",
+            mapUrl: "https://naver.me/Fk73OJsG"
+          }
+        ],
+        defaultChecklist: [
+          { id: "prep-passport", label: "護照正本（效期需 6 個月以上）" },
+          { id: "prep-license", label: "台灣駕照正本 + 國際駕照（SOCAR 自駕必備！）" },
+          { id: "prep-esim", label: "韓國網卡 / eSIM & 行動電源" },
+          { id: "prep-wowpass", label: "韓元現金 / WOWPASS / T-money 交通卡" },
+          { id: "prep-winter", label: "保暖防風衣物、圍巾、手套（1100高地看雪）" },
+          { id: "prep-plug", label: "韓國雙圓孔轉接頭（220V）" }
+        ]
+      },
+      "D-1": {
+        stageCode: "WORLD 1-1",
+        stageTitle: "DAY 1・WEST",
+        items: [
+          { id: "d1-1", time: "6:05", title: "抵達濟州島", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          { id: "d1-2", time: "7:00", title: "機場EGG DROP", note: "早餐", hours: "07:00-21:00", drive: "", mapUrl: "https://naver.me/5HkaVlKv", subItems: [] },
+          { id: "d1-3", time: "8:00", title: "SOCAR取車", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          { id: "d1-4", time: "9:00", title: "石頭爺爺公園 제주돌문화공원", note: "", hours: "09:00-18:00", drive: "40m", mapUrl: "https://naver.me/xVBxGvRJ", subItems: [] },
+          { id: "d1-5", time: "10:30", title: "史努比公園 스누피가든", note: "", hours: "09:00-18:00", drive: "17m", mapUrl: "https://naver.me/502MzmiO", subItems: [] },
+          { id: "d1-6", time: "12:00", title: "城山春粥刀削麵 성산봄죽칼국수", note: "", hours: "07:00-19:30", drive: "7m", mapUrl: "https://naver.me/FBe2QJvG", subItems: [] },
+          { id: "d1-7", time: "13:00", title: "Audrant Bakery 오드랑베이커리", note: "大蒜麵包", hours: "08:00-22:00", drive: "22m", mapUrl: "https://naver.me/xtgpngSB", subItems: [] },
+          { id: "d1-8", time: "14:00", title: "Solbeure 솔브레", note: "可頌冰淇淋", hours: "10:30-19:00", drive: "26m", mapUrl: "https://naver.me/G7V4vggR", subItems: [] },
+          { id: "d1-9", time: "14:30", title: "OLIVEYOUNG 올리브영 제주용담점", note: "海景", hours: "10:30-22:00", drive: "11m", mapUrl: "https://naver.me/5AgMpSfc", subItems: [] },
+          { id: "d1-10", time: "15:30", title: "橘子勳章 귤메달", note: "文創咖啡店", hours: "10:00-19:00", drive: "7m", mapUrl: "https://naver.me/x4GcDO8i", subItems: [] },
+          { id: "d1-11", time: "16:00", title: "飯店CHECK IN", note: "", hours: "", drive: "11m", mapUrl: "https://naver.me/5u9kslt6", subItems: [] },
+          {
+            id: "d1-12", time: "18:00", title: "附近逛街", note: "回飯店叫獵奇辣炒年糕外賣", hours: "", drive: "", mapUrl: "",
+            subItems: [
+              { id: "d1-12-s1", title: "大創", note: "", hours: "", drive: "", mapUrl: "" },
+              { id: "d1-12-s2", title: "MEGA魚板湯", note: "", hours: "", drive: "", mapUrl: "" }
+            ]
+          }
+        ]
+      },
+      "D-2": {
+        stageCode: "WORLD 1-2",
+        stageTitle: "DAY 2・CENTER",
+        items: [
+          { id: "d2-1", time: "10:00", title: "飯店出發", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          { id: "d2-2", time: "11:00", title: "Gamttanam Cafe 감따남", note: "橘子咖啡廳", hours: "10:00-17:00", drive: "59m", mapUrl: "https://naver.me/5bVsTCQn", subItems: [] },
+          { id: "d2-3", time: "12:30", title: "每日偶來市場 서귀포매일올레시장", note: "", hours: "07:00-20:00", drive: "13m", mapUrl: "https://naver.me/FgHDJag6", subItems: [] },
+          { id: "d2-4", time: "14:30", title: "戈本達爾柑橘農場 곱은달감귤농장", note: "做橘子醬採橘子", hours: "09:00-17:45", drive: "19m", mapUrl: "https://naver.me/Fk73OJsG", subItems: [] },
+          { id: "d2-5", time: "16:00", title: "山茶花森林 동백포레스트", note: "", hours: "09:00-17:00", drive: "11m", mapUrl: "https://naver.me/G0DXheVP", subItems: [] },
+          {
+            id: "d2-6", time: "18:00", title: "樂天超市", note: "", hours: "10:00-22:00", drive: "59m", mapUrl: "https://naver.me/G4Wor2cg",
+            subItems: [
+              { id: "d2-6-s1", title: "飯店", note: "晚餐PRADAK炸雞", hours: "", drive: "18m", mapUrl: "https://naver.me/5u9kslt6" }
+            ]
+          }
+        ]
+      },
+      "D-3": {
+        stageCode: "WORLD 1-3",
+        stageTitle: "DAY 3・SNOW",
+        items: [
+          { id: "d3-1", time: "10:00", title: "飯店出發", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          { id: "d3-2", time: "11:00", title: "山茶花之丘 카멜리아힐", note: "", hours: "08:30-18:00", drive: "49m", mapUrl: "", subItems: [] },
+          { id: "d3-3", time: "12:30", title: "濟州純蕎麥麵 제주순메밀막국수", note: "", hours: "10:30-20:30", drive: "14m", mapUrl: "https://naver.me/GpCTDUu3", subItems: [] },
+          { id: "d3-4", time: "13:30", title: "Osulloc 茶博物館 오설록 티뮤지엄", note: "", hours: "09:00-18:00", drive: "2m", mapUrl: "https://naver.me/5uIYATBA", subItems: [] },
+          {
+            id: "d3-5", time: "14:30", title: "1100고지", note: "看雪", hours: "", drive: "38m", mapUrl: "https://naver.me/FV7YUbjQ",
+            subItems: [
+              { id: "d3-5-s1", title: "御里牧 어리목", note: "看雪", hours: "", drive: "38m", mapUrl: "https://naver.me/xv3es3lw" }
+            ]
+          },
+          {
+            id: "d3-6", time: "16:00", title: "OLIVEYOUNG TOWN", note: "", hours: "10:00-22:00", drive: "34m", mapUrl: "https://naver.me/GGG2xKBL",
+            subItems: [
+              { id: "d3-6-s1", title: "MUSINSA", note: "", hours: "10:30-21:00", drive: "", mapUrl: "https://naver.me/FM97fmOR" }
+            ]
+          },
+          {
+            id: "d3-7", time: "17:00", title: "EPT", note: "", hours: "11:30-23:00", drive: "10m", mapUrl: "https://naver.me/FLEySsXp",
+            subItems: [
+              { id: "d3-7-s1", title: "Mandarin Island 만다린아일랜드 제주점", note: "香水", hours: "14:00-21:00", drive: "", mapUrl: "https://naver.me/xI18d0hc" }
+            ]
+          },
+          {
+            id: "d3-8", time: "18:00", title: "豚舍豚 돈사돈", note: "烤肉", hours: "12:00-22:00", drive: "28m", mapUrl: "https://naver.me/GoD7LW5G",
+            subItems: [
+              { id: "d3-8-s1", title: "飯店", note: "", hours: "", drive: "", mapUrl: "https://naver.me/5u9kslt6" }
+            ]
+          }
+        ]
+      },
+      "D-4": {
+        stageCode: "WORLD 1-4",
+        stageTitle: "DAY 4・HAENYEO",
+        items: [
+          { id: "d4-1", time: "11:00", title: "飯店出發", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          { id: "d4-2", time: "11:30", title: "回春함덕회춘", note: "韓式定食", hours: "10:30-15:00", drive: "26m", mapUrl: "https://naver.me/xbA5fMgS", subItems: [] },
+          { id: "d4-3", time: "13:30", title: "城山日出峰 성산일출봉", note: "14:00海女秀", hours: "06:00-18:00", drive: "48m", mapUrl: "https://naver.me/xa5Rn5U3", subItems: [] },
+          { id: "d4-4", time: "15:30", title: "海女博物館 해녀박물관", note: "", hours: "09:00-18:00", drive: "17m", mapUrl: "https://naver.me/GXApojiz", subItems: [] },
+          { id: "d4-5", time: "17:00", title: "倫敦貝果博物館 런던베이글뮤지엄제주점", note: "", hours: "08:00-18:00", drive: "22m", mapUrl: "https://naver.me/x3jFhsyC", subItems: [] },
+          { id: "d4-6", time: "18:00", title: "Hugely Jeju", note: "橘子冰淇淋", hours: "10:00-20:00", drive: "43m", mapUrl: "https://naver.me/GctrIpZ3", subItems: [] },
+          { id: "d4-7", time: "18:30", title: "COO", note: "杜拜巧克力 Q 餅", hours: "10:00-18:00", drive: "1m", mapUrl: "https://naver.me/FaOYqvxn", subItems: [] },
+          { id: "d4-8", time: "19:00", title: "SOCAR還車", note: "", hours: "", drive: "9m", mapUrl: "", subItems: [] },
+          { id: "d4-9", time: "19:40", title: "登機報到", note: "", hours: "", drive: "", mapUrl: "", subItems: [] }
+        ]
+      }
+    };
+
+    // ========================================================================
+    // WEB AUDIO API 8-BIT CHIPTUNE SYNTHESIZER (Zero External Files Needed!)
+    // ========================================================================
+    let audioCtx = null;
+    let sfxEnabled = localStorage.getItem("jeju2027_sfx") !== "off";
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type, startTime, duration, vol = 0.08) {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(vol, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    // 8-Bit Mario Coin Sound
+    function playCoinSound() {
+      const ctx = getAudioCtx();
+      if (!ctx || !sfxEnabled) return;
+      const now = ctx.currentTime;
+      playTone(987.77, "square", now, 0.08, 0.07);        // B5
+      playTone(1318.51, "square", now + 0.08, 0.25, 0.07); // E6
+    }
+
+    // 8-Bit Mystery Block / Expand Bump Sound
+    function playBumpSound() {
+      const ctx = getAudioCtx();
+      if (!ctx || !sfxEnabled) return;
+      const now = ctx.currentTime;
+      playTone(330, "triangle", now, 0.06, 0.1);
+      playTone(523.25, "square", now + 0.05, 0.1, 0.06);
+    }
+
+    // 8-Bit Stage / Pipe Switch Sound
+    function playWarpSound() {
+      const ctx = getAudioCtx();
+      if (!ctx || !sfxEnabled) return;
+      const now = ctx.currentTime;
+      playTone(440, "square", now, 0.05, 0.05);
+      playTone(587.33, "square", now + 0.05, 0.07, 0.05);
+    }
+
+    // 8-Bit Course Clear Fanfare
+    function playClearFanfare() {
+      const ctx = getAudioCtx();
+      if (!ctx || !sfxEnabled) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        playTone(n, "square", now + idx * 0.09, idx === notes.length - 1 ? 0.35 : 0.08, 0.07);
+      });
+    }
+
+    function toggleSound(event) {
+      if (event) event.stopPropagation();
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem("jeju2027_sfx", sfxEnabled ? "on" : "off");
+      document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔊" : "🔇";
+      if (sfxEnabled) playCoinSound();
+    }
+
+    // ========================================================================
+    // PIXEL PARTICLE BURST ENGINE (🍊 ❄️ 🌺 ⭐)
+    // ========================================================================
+    function spawnPixelBurst(x, y, emojis = ["🍊", "⭐", "❄️", "🌺"], count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "pixel-particle select-none";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = 45 + Math.random() * 55;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed - 35;
+
+        const anim = el.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(0.7)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${vx}px), calc(-50% + ${vy + 45}px)) scale(1.15)`, opacity: 0 }
+          ],
+          {
+            duration: 620 + Math.random() * 220,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+          }
+        );
+
+        anim.onfinish = () => el.remove();
+      }
+    }
+
+    // Subtle sparkle on any tap/click
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a") || e.target.closest("button") || e.target.closest("input")) return;
+      spawnPixelBurst(e.clientX, e.clientY, ["✨", "❄"], 2);
+    });
+
+    // ========================================================================
+    // DIORAMA MASCOT & QUESTION BLOCK INTERACTIONS
+    // ========================================================================
+    const MASCOT_LINES = {
+      hareubang: [
+        "혼저옵서예！歡迎來到濟州島！🗿",
+        "摸摸石頭爺爺的鼻子會有好運喔！✨",
+        "記得帶台灣駕照＋國際駕照取車！🚗"
+      ],
+      tree: [
+        "濟州柑橘能量 +100！🍊",
+        "Day 2 要去戈本達爾採橘子做果醬！🍯",
+        "冬天就是要吃橘子冰淇淋！🍦"
+      ],
+      qblock: [
+        "★ 獲得濟州冬季限定雪花道具！❄️",
+        "★ 1100高地看雪裝備準備好了嗎？🧣",
+        "★ 倫敦貝果 & 杜拜巧克力 Q 餅 GET！🥯"
+      ]
+    };
+
+    function showDioramaBubble(text) {
+      const slot = document.getElementById("diorama-bubble-slot");
+      if (!slot) return;
+      slot.innerHTML = `
+        <div class="jeju-speech-bubble absolute top-2 left-1/2 bg-[#FFFDF7] border-2 border-[#2C3E50] shadow-[2px_2px_0px_#2C3E50] px-2.5 py-1 rounded text-[11px] font-bold text-[#2C3E50] whitespace-nowrap z-20">
+          ${esc(text)}
+        </div>
+      `;
+    }
+
+    function interactMascot(type, event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      if (type === "tree") {
+        playCoinSound();
+        spawnPixelBurst(cx, cy, ["🍊", "🍊", "🍃", "+100"], 7);
+      } else {
+        playBumpSound();
+        spawnPixelBurst(cx, cy, ["⭐", "❄️", "🌺"], 6);
+      }
+
+      const pool = MASCOT_LINES[type] || MASCOT_LINES.hareubang;
+      const msg = pool[Math.floor(Math.random() * pool.length)];
+      showDioramaBubble(msg);
+    }
+
+    function hitHeaderMysteryBlock(event) {
+      const btn = document.getElementById("header-q-block");
+      if (btn) {
+        btn.classList.remove("bump-anim");
+        void btn.offsetWidth;
+        btn.classList.add("bump-anim");
+      }
+      playCoinSound();
+      const rect = event.currentTarget.getBoundingClientRect();
+      spawnPixelBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["🍊", "❄️", "⭐", "🪙"], 10);
+      const pool = MASCOT_LINES.qblock;
+      showDioramaBubble(pool[Math.floor(Math.random() * pool.length)]);
+    }
+
+    // ========================================================================
+    // STATE MANAGEMENT (localStorage persistence for checked stops & custom prep)
+    // ========================================================================
+    const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v2";
+    const STORAGE_KEY_ACTIVE_DAY = "jeju2027_mario_active_day_v2";
+    const STORAGE_KEY_CUSTOM_PREP = "jeju2027_mario_custom_prep_v2";
+
+    let currentDay = localStorage.getItem(STORAGE_KEY_ACTIVE_DAY) || "D-1";
+    let completedMap = {};
+    let customPrepItems = [];
+    let expandedSet = new Set();
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_COMPLETED);
+      if (saved) completedMap = JSON.parse(saved);
+      const savedPrep = localStorage.getItem(STORAGE_KEY_CUSTOM_PREP);
+      if (savedPrep) customPrepItems = JSON.parse(savedPrep);
+    } catch (e) {}
+
+    function saveCompletedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(completedMap));
+      } catch (e) {}
+      updateHudProgress();
+    }
+
+    function saveCustomPrep() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM_PREP, JSON.stringify(customPrepItems));
+      } catch (e) {}
+    }
+
+    function updateHudProgress() {
+      let total = 0;
+      let done = 0;
+      ["D-1", "D-2", "D-3", "D-4"].forEach(dayKey => {
+        TRIP_DATA[dayKey].items.forEach(item => {
+          total++;
+          if (completedMap[item.id]) done++;
+          if (item.subItems) {
+            item.subItems.forEach(sub => {
+              total++;
+              if (completedMap[sub.id]) done++;
+            });
+          }
+        });
+      });
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      const hudEl = document.getElementById("hud-progress-text");
+      if (hudEl) {
+        hudEl.textContent = `CLEAR: ${done}/${total} (${pct}%)`;
+      }
+    }
+
+    function hasDetails(item) {
+      return Boolean((item.note && item.note.trim()) || (item.hours && item.hours.trim()) || (item.drive && item.drive.trim()));
+    }
+
+    function esc(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Check if an entire day is 100% cleared
+    function isDayCleared(dayKey) {
+      const data = TRIP_DATA[dayKey];
+      if (!data || !data.items) return false;
+      for (const item of data.items) {
+        if (!completedMap[item.id]) return false;
+        if (item.subItems) {
+          for (const sub of item.subItems) {
+            if (!completedMap[sub.id]) return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    // ========================================================================
+    // RENDER FUNCTIONS
+    // ========================================================================
+
+    function updateTabStyles() {
+      const positions = { "行前": "16%", "1/13": "31%", "1/14": "46%", "1/15": "61%", "1/16": "74%" };
+      const tourist = document.getElementById("pixel-tourist");
+      if (tourist && positions[currentDay]) {
+        tourist.style.left = positions[currentDay];
+      }
+
+      document.querySelectorAll(".stage-tab").forEach(btn => {
+        const day = btn.getAttribute("data-day");
+        if (day === currentDay) {
+          btn.classList.remove("bg-white", "text-[#2C3E50]");
+          btn.classList.add("bg-[#FACC15]", "text-[#2C3E50]", "-translate-y-0.5");
+        } else {
+          btn.classList.remove("bg-[#FACC15]", "text-[#2C3E50]", "-translate-y-0.5");
+          btn.classList.add("bg-white", "text-[#2C3E50]");
+        }
+      });
+    }
+
+    // Render D-0 Pre-Trip Inventory & Quest View
+    function renderD0View() {
+      const data = TRIP_DATA["D-0"];
+      const allChecklist = [...data.defaultChecklist, ...customPrepItems];
+
+      const flightsHtml = data.flights.map(f => `
+        <div class="pixel-box bg-[#FFFDF7] p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-pixel-en text-[10px] px-2 py-1 ${f.badgeColor} border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">
+              ${esc(f.type)}
+            </span>
+            <span class="font-pixel-en text-xs sm:text-sm font-bold text-[#2C3E50] bg-yellow-200 px-2 py-0.5 border border-[#2C3E50] rounded">
+              ${esc(f.code)}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-sm sm:text-base font-bold text-slate-800 mt-1">
+            <span>${esc(f.route)}</span>
+            <span class="font-pixel-en text-xs text-blue-700">${esc(f.time)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const passHtml = data.jejuPass.map(p => `
+        <div class="flex items-center justify-between bg-orange-50 border-2 border-[#2C3E50] rounded p-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🎟️</span>
+            <div>
+              <div class="font-bold text-sm sm:text-base text-[#2C3E50]">${esc(p.name)}</div>
+              <div class="text-xs text-slate-600">${esc(p.krName)}</div>
+            </div>
+          </div>
+          <a href="${esc(p.mapUrl)}" target="_blank" rel="noopener noreferrer"
+             class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-3 py-2 flex items-center gap-1 shrink-0">
+            <span>導航</span>
+            <span>🧭</span>
+          </a>
+        </div>
+      `).join("");
+
+      const checklistHtml = allChecklist.map(item => {
+        const isChecked = !!completedMap[item.id];
+        return `
+          <div onclick="toggleComplete('${item.id}', event)"
+               class="cursor-pointer flex items-center justify-between gap-2 p-2.5 rounded border-2 border-[#2C3E50] transition-colors ${isChecked ? 'bg-[#EAFAF1] border-[#27AE60]' : 'bg-white hover:bg-amber-50'}">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <button type="button" aria-label="標記完成"
+                class="mt-0.5 w-6 h-6 shrink-0 rounded border-2 border-[#2C3E50] flex items-center justify-center font-pixel-en text-xs ${isChecked ? 'bg-[#58D68D] text-[#2C3E50]' : 'bg-slate-100 text-transparent'}">
+                ✓
+              </button>
+              <span class="text-sm sm:text-base font-bold leading-snug break-words ${isChecked ? 'line-through text-slate-400' : 'text-[#2C3E50]'}">
+                ${esc(item.label)}
+              </span>
+            </div>
+            ${item.isCustom ? `
+              <button type="button" onclick="deleteCustomPrep('${item.id}', event)"
+                      class="text-xs text-red-500 hover:text-red-700 px-1.5 py-0.5 font-bold shrink-0">
+                ✕
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <!-- Stage Banner -->
+        <div class="pixel-box bg-[#58D68D] text-[#2C3E50] p-3 flex items-center justify-between">
+          <div>
+            <div class="font-pixel-en text-[10px] text-slate-800">${esc(data.stageCode)}</div>
+            <h2 class="font-lixian text-base sm:text-lg font-bold tracking-wide">
+              ${esc(data.stageTitle)}
+            </h2>
+          </div>
+          <span class="text-2xl">🎒</span>
+        </div>
+
+        <!-- Flight Info Section -->
+        <section class="space-y-2.5">
+          <div class="flex items-center gap-1.5 px-1">
+            <span class="font-pixel-en text-xs text-[#2C3E50] font-bold">✈️ FLIGHT TICKETS</span>
+          </div>
+          ${flightsHtml}
+        </section>
+
+        <!-- Hotel Info Card -->
+        <section class="pixel-box bg-[#FFFDF7] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-block font-pixel-en text-[9px] bg-purple-200 border border-[#2C3E50] px-2 py-0.5 rounded text-[#2C3E50] mb-1.5">
+                🏨 BASE CAMP HOTEL
+              </span>
+              <h3 class="font-bold text-base sm:text-lg text-[#2C3E50]">${esc(data.hotel.name)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">${esc(data.hotel.krName)}</p>
+            </div>
+            <a href="${esc(data.hotel.mapUrl)}" target="_blank" rel="noopener noreferrer"
+               class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs sm:text-sm px-3 py-2.5 flex items-center gap-1 shrink-0">
+              <span>導航</span>
+              <span>🧭</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- JEJU PASS Attractions -->
+        <section class="pixel-box bg-[#FFFDF7] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-pixel-en text-xs font-bold text-[#E67E22]">🍊 JEJU PASS 景點</span>
+            <span class="text-xs font-bold text-slate-500">已包含門票</span>
+          </div>
+          <div class="space-y-2">
+            ${passHtml}
+          </div>
+        </section>
+
+        <!-- Interactive Pre-Trip Checklist + Add Custom Item -->
+        <section class="pixel-box bg-[#FFFDF7] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-pixel-en text-xs font-bold text-[#2C3E50]">🍄 ITEM INVENTORY</span>
+            <span class="text-xs font-bold text-emerald-700">點擊收集道具</span>
+          </div>
+          <div class="space-y-2">
+            ${checklistHtml}
+          </div>
+
+          <!-- Add Custom Packing Item Form -->
+          <form onsubmit="addCustomPrep(event)" class="flex gap-2 pt-2 border-t-2 border-dashed border-slate-300">
+            <input id="custom-prep-input" type="text" placeholder="新增行前必帶物品..."
+                   class="flex-1 min-w-0 px-2.5 py-2 text-sm border-2 border-[#2C3E50] rounded bg-white focus:outline-none focus:bg-amber-50">
+            <button type="submit"
+                    class="pixel-btn bg-[#FACC15] hover:bg-amber-300 text-[#2C3E50] font-bold text-xs sm:text-sm px-3 py-2 shrink-0">
+              + 新增
+            </button>
+          </form>
+        </section>
+      `;
+    }
+
+    // Render Expandable Details Drawer (Columns C, D, E)
+    function renderDetailsDrawer(item, isOpen) {
+      if (!hasDetails(item)) return "";
+
+      const chips = [];
+      if (item.note && item.note.trim()) {
+        chips.push(`
+          <div class="flex items-start gap-2 bg-amber-100 border border-[#2C3E50] rounded px-2.5 py-1.5">
+            <span class="text-sm leading-none mt-0.5">⭐</span>
+            <div>
+              <span class="text-[11px] font-bold text-orange-800 block">亮點 / 備註</span>
+              <span class="text-sm font-bold text-[#2C3E50]">${esc(item.note)}</span>
+            </div>
+          </div>
+        `);
+      }
+      if (item.hours && item.hours.trim()) {
+        chips.push(`
+          <div class="flex items-center gap-1.5 bg-sky-100 border border-[#2C3E50] rounded px-2.5 py-1.5">
+            <span class="text-sm">🕒</span>
+            <div>
+              <span class="text-[11px] font-bold text-sky-800 block">營業時間</span>
+              <span class="font-pixel-en text-[10px] font-bold text-[#2C3E50]">${esc(item.hours)}</span>
+            </div>
+          </div>
+        `);
+      }
+      if (item.drive && item.drive.trim()) {
+        chips.push(`
+          <div class="flex items-center gap-1.5 bg-emerald-100 border border-[#2C3E50] rounded px-2.5 py-1.5">
+            <span class="text-sm">🚗</span>
+            <div>
+              <span class="text-[11px] font-bold text-emerald-800 block">預估車程</span>
+              <span class="font-pixel-en text-[10px] font-bold text-[#2C3E50]">${esc(item.drive)}</span>
+            </div>
+          </div>
+        `);
+      }
+
+      return `
+        <div id="drawer-${item.id}" class="details-drawer ${isOpen ? 'open' : ''}">
+          <div class="details-inner">
+            <div class="pt-2.5 mt-2.5 border-t-2 border-dashed border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${chips.join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Navigation Button (Column F)
+    function renderNavButton(mapUrl) {
+      if (mapUrl && mapUrl.trim()) {
+        return `
+          <a href="${esc(mapUrl)}"
+             target="_blank"
+             rel="noopener noreferrer"
+             onclick="event.stopPropagation(); playWarpSound();"
+             title="開啟 Naver Map 導航"
+             class="pixel-btn bg-[#58D68D] hover:bg-[#2ECC71] text-[#2C3E50] font-bold text-xs px-2.5 py-2 flex items-center gap-1 shrink-0">
+            <span>導航</span>
+            <span>🧭</span>
+          </a>
+        `;
+      }
+      return `
+        <span class="px-2 py-1.5 text-[10px] font-pixel-en text-slate-400 border border-dashed border-slate-300 rounded shrink-0 select-none">
+          --
+        </span>
+      `;
+    }
+
+    // Render Nested Sub-Itinerary Card (Column A empty)
+    function renderSubItem(sub) {
+      const isDone = !!completedMap[sub.id];
+      const detailsExist = hasDetails(sub);
+      const isExpanded = expandedSet.has(sub.id);
+
+      return `
+        <div onclick="${detailsExist ? `toggleExpand('${sub.id}', event)` : ''}"
+             class="mt-2.5 ml-2 sm:ml-4 pl-2.5 border-l-4 border-[#FF9F43] rounded-r-md p-2.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'bg-[#EAFAF1]' : 'bg-orange-50/85 hover:bg-orange-100/75'} border-2 border-[#2C3E50]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="font-pixel-en text-xs text-[#E67E22] font-bold shrink-0">└─</span>
+              
+              <!-- Completion Coin Button -->
+              <button type="button"
+                      onclick="toggleComplete('${sub.id}', event)"
+                      aria-label="標記子行程完成"
+                      class="w-6 h-6 shrink-0 rounded-full border-2 border-[#2C3E50] flex items-center justify-center text-xs transition-transform active:scale-90 ${isDone ? 'bg-[#FACC15] text-[#2C3E50] shadow-[1px_1px_0px_#2C3E50]' : 'bg-white text-slate-300'}">
+                ${isDone ? '★' : '●'}
+              </button>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-block text-[11px] font-bold bg-orange-200 border border-[#2C3E50] px-1.5 py-0.2 rounded text-[#2C3E50]">
+                    順遊
+                  </span>
+                  <span class="item-title font-bold text-sm sm:text-base text-[#2C3E50] break-words ${isDone ? 'line-through text-slate-400' : ''}">
+                    ${esc(sub.title)}
+                  </span>
+                  ${detailsExist ? `
+                    <span id="badge-${sub.id}" class="q-block inline-flex items-center justify-center px-1.5 py-0.5 font-pixel-en text-[9px] text-[#2C3E50]">
+                      ${isExpanded ? '▲' : '?'}
+                    </span>
+                  ` : ''}
+                </div>
+                ${sub.note && !isExpanded ? `
+                  <p class="text-xs font-bold text-[#E67E22] mt-0.5 truncate">
+                    ★ ${esc(sub.note)}
+                  </p>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Right: Naver Map Button -->
+            ${renderNavButton(sub.mapUrl)}
+          </div>
+
+          <!-- Expandable Sub-item Notes -->
+          ${renderDetailsDrawer(sub, isExpanded)}
+        </div>
+      `;
+    }
+
+    // Render D-1 to D-4 Main Itinerary View
+    function renderDayView(dayKey) {
+      const data = TRIP_DATA[dayKey];
+      const allExpandableIds = [];
+      data.items.forEach(item => {
+        if (hasDetails(item)) allExpandableIds.push(item.id);
+        if (item.subItems) {
+          item.subItems.forEach(sub => {
+            if (hasDetails(sub)) allExpandableIds.push(sub.id);
+          });
+        }
+      });
+
+      const anyClosed = allExpandableIds.some(id => !expandedSet.has(id));
+      const dayCleared = isDayCleared(dayKey);
+
+      const cardsHtml = data.items.map(item => {
+        const isDone = !!completedMap[item.id];
+        const detailsExist = hasDetails(item);
+        const isExpanded = expandedSet.has(item.id);
+
+        const subItemsHtml = (item.subItems && item.subItems.length > 0)
+          ? `<div class="mt-2 pt-1">${item.subItems.map(sub => renderSubItem(sub)).join("")}</div>`
+          : "";
+
+        return `
+          <article onclick="${detailsExist ? `toggleExpand('${item.id}', event)` : ''}"
+                   class="pixel-box p-3 sm:p-3.5 transition-colors ${detailsExist ? 'cursor-pointer' : ''} ${isDone ? 'card-completed' : 'bg-[#FFFDF7] hover:bg-amber-50/60'}">
+            
+            <!-- Top Row: Time Badge + Check Coin + Title + Nav Button -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+                
+                <!-- Coin / Star Check Toggle -->
+                <button type="button"
+                        onclick="toggleComplete('${item.id}', event)"
+                        aria-label="標記行程完成"
+                        class="mt-0.5 sm:mt-0 w-7 h-7 shrink-0 rounded-full border-2 border-[#2C3E50] flex items-center justify-center text-sm transition-transform active:scale-90 ${isDone ? 'bg-[#FACC15] text-[#2C3E50] shadow-[2px_2px_0px_#2C3E50]' : 'bg-white text-slate-300 hover:border-amber-500'}">
+                  ${isDone ? '★' : '🪙'}
+                </button>
+
+                <!-- Time & Title Block -->
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                    <span class="font-pixel-en text-[10px] sm:text-xs px-2 py-0.5 bg-[#68C3FF] border-2 border-[#2C3E50] rounded text-[#2C3E50] font-bold">
+                      ${esc(item.time)}
+                    </span>
+                    ${item.drive ? `
+                      <span class="font-pixel-en text-[9px] px-1.5 py-0.5 bg-emerald-100 border border-[#2C3E50] rounded text-emerald-900">
+                        🚗${esc(item.drive)}
+                      </span>
+                    ` : ''}
+                    ${detailsExist ? `
+                      <span id="badge-${item.id}" class="q-block inline-flex items-center justify-center px-1.5 py-0.5 font-pixel-en text-[9px] text-[#2C3E50] font-bold" title="點擊展開備註">
+                        ${isExpanded ? '▲' : '?'}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <h3 class="item-title font-bold text-base sm:text-[18px] text-[#2C3E50] leading-snug break-words">
+                    ${esc(item.title)}
+                  </h3>
+
+                  <!-- Quick preview tag if collapsed and has note -->
+                  ${item.note && !isExpanded ? `
+                    <p class="text-xs sm:text-sm font-bold text-[#E67E22] mt-1 flex items-center gap-1">
+                      <span>★</span>
+                      <span>${esc(item.note)}</span>
+                    </p>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Dedicated Naver Map Button -->
+              ${renderNavButton(item.mapUrl)}
+            </div>
+
+            <!-- Expandable Details Drawer (Col C, D, E) -->
+            ${renderDetailsDrawer(item, isExpanded)}
+
+            <!-- Nested Sub-itineraries -->
+            ${subItemsHtml}
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <!-- Stage Header Banner -->
+        <div class="pixel-box bg-[#FF9F43] text-[#2C3E50] p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-pixel-en text-[10px] text-amber-950">${esc(data.stageCode)}</div>
+            <h2 class="font-lixian text-base sm:text-lg font-bold tracking-wide">
+              ${esc(data.stageTitle)}
+            </h2>
+          </div>
+
+          ${allExpandableIds.length > 0 ? `
+            <button type="button"
+                    onclick="toggleAllDetails('${dayKey}', ${anyClosed})"
+                    class="pixel-btn bg-[#FFFDF7] text-[#2C3E50] font-lixian text-xs sm:text-sm font-bold px-2.5 py-1.5 shrink-0">
+              ${anyClosed ? '全部展開 ▼' : '全部收合 ▲'}
+            </button>
+          ` : ''}
+        </div>
+
+        ${dayCleared ? `
+          <div class="pixel-box bg-[#FACC15] p-3 text-center animate-bounce">
+            <div class="font-pixel-en text-xs text-[#2C3E50]">★ COURSE CLEAR! ★</div>
+            <div class="text-sm font-bold text-[#2C3E50] mt-0.5">恭喜完成 ${esc(dayKey)} 所有濟州島冒險任務！🍊🎉</div>
+          </div>
+        ` : ''}
+
+        <!-- Helper Hint Bar -->
+        <div class="flex items-center justify-between px-2 py-0.5 text-xs font-bold text-slate-700">
+          <span>💡 點擊 <span class="q-block px-1 font-pixel-en text-[9px]">?</span> 展開亮點/時間</span>
+          <span>點 🪙 打卡收集金幣</span>
+        </div>
+
+        <!-- Itinerary Cards List -->
+        <div class="space-y-3">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      updateTabStyles();
+      updateHudProgress();
+      const container = document.getElementById("app-content");
+      if (!container) return;
+
+      if (currentDay === "D-0") {
+        container.innerHTML = renderD0View();
+      } else {
+        container.innerHTML = renderDayView(currentDay);
+      }
+    }
+
+    // ========================================================================
+    // INTERACTIVE EVENT HANDLERS
+    // ========================================================================
+
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      playWarpSound();
+      try {
+        localStorage.setItem(STORAGE_KEY_ACTIVE_DAY, dayKey);
+      } catch (e) {}
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleExpand(itemId, event) {
+      if (event) event.stopPropagation();
+      const wasOpen = expandedSet.has(itemId);
+      if (wasOpen) {
+        expandedSet.delete(itemId);
+      } else {
+        expandedSet.add(itemId);
+        playBumpSound();
+        if (event && event.clientX) {
+          spawnPixelBurst(event.clientX, event.clientY, ["⭐", "🍊", "❄️"], 5);
+        }
+      }
+      renderApp();
+    }
+
+    function toggleAllDetails(dayKey, shouldExpand) {
+      const data = TRIP_DATA[dayKey];
+      if (!data || !data.items) return;
+      playBumpSound();
+
+      data.items.forEach(item => {
+        if (hasDetails(item)) {
+          if (shouldExpand) expandedSet.add(item.id);
+          else expandedSet.delete(item.id);
+        }
+        if (item.subItems) {
+          item.subItems.forEach(sub => {
+            if (hasDetails(sub)) {
+              if (shouldExpand) expandedSet.add(sub.id);
+              else expandedSet.delete(sub.id);
+            }
+          });
+        }
+      });
+      renderApp();
+    }
+
+    function toggleComplete(itemId, event) {
+      if (event) event.stopPropagation();
+      const nowChecked = !completedMap[itemId];
+
+      if (nowChecked) {
+        completedMap[itemId] = true;
+        playCoinSound();
+        if (event && event.currentTarget) {
+          const rect = event.currentTarget.getBoundingClientRect();
+          spawnPixelBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["🍊", "⭐", "🌺", "❄️"], 9);
+        }
+      } else {
+        delete completedMap[itemId];
+      }
+
+      saveCompletedState();
+      renderApp();
+
+      // Celebrate if entire day is cleared
+      if (nowChecked && currentDay !== "D-0" && isDayCleared(currentDay)) {
+        playClearFanfare();
+        spawnPixelBurst(window.innerWidth / 2, window.innerHeight / 3, ["🍊", "❄️", "⭐", "🌺", "🎉"], 22);
+      }
+    }
+
+    function addCustomPrep(event) {
+      event.preventDefault();
+      const input = document.getElementById("custom-prep-input");
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+
+      customPrepItems.push({
+        id: "custom-" + Date.now(),
+        label: val,
+        isCustom: true
+      });
+      saveCustomPrep();
+      playCoinSound();
+      renderApp();
+    }
+
+    function deleteCustomPrep(itemId, event) {
+      if (event) event.stopPropagation();
+      customPrepItems = customPrepItems.filter(i => i.id !== itemId);
+      delete completedMap[itemId];
+      saveCustomPrep();
+      saveCompletedState();
+      renderApp();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔊" : "🔇";
+
+      document.querySelectorAll(".stage-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const day = btn.getAttribute("data-day");
+          if (day) selectDay(day);
+        });
+      });
+
+      renderApp();
+    });
+  </script>
+</body>
+</html>
