@@ -166,7 +166,6 @@
     .haenyeo-swim { animation: haenyeoSwim 5.5s ease-in-out infinite; }
     .haenyeo-portrait-bob { animation: haenyeoBob 2.4s ease-in-out infinite; }
 
-    /* 像素海女人像：用 SVG path 確保各瀏覽器與 Tailwind v4 都能完整顯示 */
     .haenyeo-avatar {
       display: block;
       width: 64px;
@@ -411,30 +410,22 @@
                 class="haenyeo-swim flex items-end gap-2 z-10 cursor-pointer focus:outline-none group"
                 title="點擊跟濟州海女打招呼">
           <div class="haenyeo-portrait-bob relative flex items-end shrink-0">
-            <!-- 像素濟州海女人像（黑潛水帽＋橘頭帶＋額頭泳鏡＋腮紅＋微笑＋黃浮球＋橘子） -->
             <svg class="haenyeo-avatar" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- 外框描邊 -->
               <path d="M4 0h8v1H4V0zM3 1h10v4H3V1zM2 5h12v5H2V5zm0 5h12v6H2v-6z" fill="#2C3E50"/>
-              <!-- 潛水頭巾與橘色髮帶 -->
               <path d="M4 1h8v3H4V1z" fill="#1E293B"/>
               <path d="M4 2h8v1H4V2z" fill="#FF9F43"/>
-              <!-- 額頭泳鏡 -->
               <rect x="4" y="3" width="3" height="2" fill="#38BDF8"/>
               <rect x="9" y="3" width="3" height="2" fill="#38BDF8"/>
               <rect x="7" y="4" width="2" height="1" fill="#FACC15"/>
-              <!-- 臉 -->
               <rect x="4" y="5" width="8" height="5" fill="#FDEBD0"/>
-              <!-- 眼睛、腮紅、微笑 -->
               <rect x="5" y="7" width="1" height="2" fill="#2C3E50"/>
               <rect x="10" y="7" width="1" height="2" fill="#2C3E50"/>
               <rect x="4" y="8" width="1" height="1" fill="#FB7185"/>
               <rect x="11" y="8" width="1" height="1" fill="#FB7185"/>
               <path d="M7 9h2v1H7V9z" fill="#E11D48"/>
-              <!-- 潛水衣與條紋 -->
               <rect x="3" y="10" width="10" height="6" fill="#1E293B"/>
               <rect x="5" y="10" width="6" height="1" fill="#FF9F43"/>
               <rect x="3" y="14" width="10" height="1" fill="#FACC15"/>
-              <!-- 黃色浮球與橘子 -->
               <rect x="13" y="10" width="3" height="3" fill="#2C3E50"/>
               <rect x="14" y="11" width="1" height="1" fill="#FACC15"/>
               <rect x="0" y="12" width="3" height="3" fill="#2C3E50"/>
@@ -499,7 +490,12 @@
         stageCode: "WORLD 1-1",
         stageTitle: "DAY 1・WEST",
         items: [
-          { id: "d1-1", time: "6:05", title: "抵達濟州島", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
+          {
+            id: "d1-1", time: "6:05", title: "抵達濟州島", note: "", hours: "", drive: "", mapUrl: "",
+            subItems: [
+              { id: "d1-1-s1", title: "WOWPASS換錢", note: "", hours: "", drive: "", mapUrl: "" }
+            ]
+          },
           { id: "d1-2", time: "7:00", title: "機場EGG DROP", note: "早餐", hours: "07:00-21:00", drive: "", mapUrl: "https://naver.me/5HkaVlKv", subItems: [] },
           { id: "d1-3", time: "8:00", title: "SOCAR取車", note: "", hours: "", drive: "", mapUrl: "", subItems: [] },
           { id: "d1-4", time: "9:00", title: "石頭爺爺公園 제주돌문화공원", note: "", hours: "09:00-18:00", drive: "40m", mapUrl: "https://naver.me/xVBxGvRJ", subItems: [] },
@@ -774,9 +770,9 @@
       showDioramaBubble(MASCOT_LINES.qblock[Math.floor(Math.random() * MASCOT_LINES.qblock.length)]);
     }
 
-    const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v3";
-    const STORAGE_KEY_ACTIVE_DAY = "jeju2027_mario_active_day_v3";
-    const STORAGE_KEY_CUSTOM_PREP = "jeju2027_mario_custom_prep_v3";
+    const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v4";
+    const STORAGE_KEY_ACTIVE_DAY = "jeju2027_mario_active_day_v4";
+    const STORAGE_KEY_CUSTOM_PREP = "jeju2027_mario_custom_prep_v4";
 
     const savedDay = localStorage.getItem(STORAGE_KEY_ACTIVE_DAY);
     let currentDay = (savedDay && TRIP_DATA[savedDay]) ? savedDay : "1/13";
