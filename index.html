@@ -135,6 +135,11 @@
       75% { transform: translateX(10px) translateY(-2px) rotate(-2deg); }
     }
 
+    @keyframes haenyeoBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+
     @keyframes waveShift {
       0% { background-position-x: 0px; }
       100% { background-position-x: 32px; }
@@ -161,6 +166,7 @@
     .cloud-float-slow { animation: floatCloud 9s ease-in-out infinite reverse; }
     .coin-anim { animation: coinBounce 1.6s ease-in-out infinite; }
     .haenyeo-swim { animation: haenyeoSwim 5.5s ease-in-out infinite; }
+    .haenyeo-portrait-bob { animation: haenyeoBob 2.6s ease-in-out infinite; }
 
     .jeju-speech-bubble {
       animation: popToast 2.4s ease forwards;
@@ -318,13 +324,11 @@
       </div>
 
       <div class="mt-2.5 sm:mt-3 relative h-24 sm:h-28 rounded-md border-2 border-[#2C3E50] bg-gradient-to-b from-[#87CEFA] via-[#CBEBFF] to-[#E8F8F5] overflow-hidden select-none">
-        <!-- 城山日出峰像素剪影 -->
         <svg class="absolute bottom-3 right-14 sm:right-20 w-14 h-12 pointer-events-none opacity-85" viewBox="0 0 24 16" fill="none">
           <path d="M2 16L6 7H14L20 16H2Z" fill="#5D9B76"/>
           <path d="M6 7L8 5H13L14 7H6Z" fill="#82C99A"/>
         </svg>
 
-        <!-- 漢拏山白雪 -->
         <svg class="absolute bottom-3 left-1/2 -translate-x-1/2 w-52 sm:w-60 h-20 pointer-events-none" viewBox="0 0 64 24" fill="none">
           <polygon points="4,24 24,5 40,5 60,24" fill="#5D6D7E"/>
           <polygon points="8,24 25,6 39,6 56,24" fill="#7F8C8D"/>
@@ -332,7 +336,6 @@
           <rect x="27" y="5" width="10" height="2" fill="#D6EAF8"/>
         </svg>
 
-        <!-- 石頭爺爺 -->
         <button type="button" onclick="interactMascot('hareubang', event)"
                 title="點擊跟石頭爺爺打招呼！"
                 class="absolute bottom-3 left-2.5 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
@@ -352,7 +355,6 @@
           </svg>
         </button>
 
-        <!-- 濟州橘子樹 -->
         <button type="button" onclick="interactMascot('tree', event)"
                 title="點擊搖晃濟州橘子樹！"
                 class="absolute bottom-3 right-2.5 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
@@ -368,7 +370,6 @@
           </svg>
         </button>
 
-        <!-- 像素旅人 -->
         <div id="pixel-tourist" style="left: 31%;" class="absolute bottom-3 pointer-events-none">
           <svg class="w-7 h-8" viewBox="0 0 12 14" fill="none">
             <rect x="3" y="0" width="6" height="2" fill="#FF9F43"/>
@@ -420,10 +421,32 @@
     <main id="app-content" class="space-y-3 touch-pan-y"></main>
 
     <footer class="mt-7 pt-3 relative">
-      <div class="relative h-9 px-3 sm:px-4 flex items-end justify-between">
-        <button type="button" onclick="tapHaenyeo(event)" class="haenyeo-swim flex items-center gap-1.5 mb-[-4px] z-10 cursor-pointer focus:outline-none">
-          <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#FF9F43] border-2 border-[#2C3E50]"></span>
-          <span class="bg-[#2C3E50] text-white text-[10px] px-2 py-0.5 rounded-full border border-white font-bold whitespace-nowrap">
+      <div class="relative h-12 px-3 sm:px-4 flex items-end justify-between">
+        <button type="button" onclick="tapHaenyeo(event)"
+                class="haenyeo-swim flex items-end gap-1.5 mb-[-4px] z-10 cursor-pointer focus:outline-none group"
+                title="點擊跟濟州海女打招呼">
+          <div class="haenyeo-portrait-bob relative flex items-end">
+            <svg class="w-12 h-12 drop-shadow-[2px_2px_0px_#2C3E50]" viewBox="0 0 16 16" fill="none" shape-rendering="crispEdges">
+              <rect x="4" y="1" width="8" height="2" fill="#2C3E50"/>
+              <rect x="3" y="3" width="10" height="2" fill="#2C3E50"/>
+              <rect x="4" y="3" width="8" height="1" fill="#FF9F43"/>
+              <rect x="4" y="5" width="8" height="5" fill="#FDEBD0"/>
+              <rect x="4" y="4" width="3" height="2" fill="#68C3FF"/>
+              <rect x="9" y="4" width="3" height="2" fill="#68C3FF"/>
+              <rect x="7" y="4" width="2" height="1" fill="#2C3E50"/>
+              <rect x="5" y="7" width="1" height="1" fill="#2C3E50"/>
+              <rect x="10" y="7" width="1" height="1" fill="#2C3E50"/>
+              <rect x="4" y="8" width="1" height="1" fill="#FDA4AF"/>
+              <rect x="11" y="8" width="1" height="1" fill="#FDA4AF"/>
+              <rect x="7" y="9" width="2" height="1" fill="#E11D48"/>
+              <rect x="3" y="10" width="10" height="5" fill="#1E293B"/>
+              <rect x="5" y="10" width="6" height="1" fill="#FF9F43"/>
+              <rect x="3" y="13" width="10" height="1" fill="#FACC15"/>
+              <rect x="12" y="11" width="3" height="3" fill="#FF9F43"/>
+              <rect x="13" y="10" width="1" height="1" fill="#2ECC71"/>
+            </svg>
+          </div>
+          <span class="bg-[#2C3E50] text-white text-[10px] px-2 py-0.5 rounded-full border border-white font-bold whitespace-nowrap mb-1">
             🤿 濟州海女 · 點我
           </span>
         </button>
@@ -736,8 +759,8 @@
     function tapHaenyeo(event) {
       playCoinSound();
       const rect = event.currentTarget.getBoundingClientRect();
-      spawnPixelBurst(rect.left + rect.width / 2, rect.top, ["🤿", "🫧", "🌊"], 7);
-      showDioramaBubble("海女姐姐採到新鮮海膽啦！🫧");
+      spawnPixelBurst(rect.left + rect.width / 2, rect.top, ["🤿", "🫧", "🍊"], 7);
+      showDioramaBubble("海女姐姐採到新鮮海膽跟橘子啦！🫧");
     }
 
     function hitHeaderMysteryBlock(event) {
@@ -1108,7 +1131,6 @@
       renderApp();
     }
 
-    // 手機左右滑動切換天數
     let touchStartX = 0, touchStartY = 0;
     document.addEventListener("touchstart", (e) => {
       if (!e.touches || !e.touches[0]) return;
