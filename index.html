@@ -59,6 +59,7 @@
       color: var(--pixel-border);
       min-height: 100dvh;
       letter-spacing: 0.03em;
+      transition: filter 0.35s ease;
     }
 
     body.weather-blizzard {
@@ -67,6 +68,10 @@
 
     body.weather-camellia {
       background: linear-gradient(180deg, #7DD3FC 0%, #FCE7F3 48%, #FFF1F2 100%);
+    }
+
+    body.volcano-alert {
+      box-shadow: inset 0 0 48px rgba(239, 68, 68, 0.45);
     }
 
     .font-pixel-en {
@@ -114,8 +119,29 @@
       100% { transform: translateY(0) scale(1); }
     }
 
-    .bump-anim {
-      animation: blockBump 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes eruptionShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      12% { transform: translate3d(-6px, 3px, 0); }
+      24% { transform: translate3d(6px, -4px, 0); }
+      36% { transform: translate3d(-5px, -2px, 0); }
+      48% { transform: translate3d(5px, 4px, 0); }
+      60% { transform: translate3d(-3px, 2px, 0); }
+      75% { transform: translate3d(3px, -2px, 0); }
+    }
+
+    @keyframes volcanoPulse {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 87, 34, 0)); }
+      50% { filter: drop-shadow(0 -2px 10px rgba(255, 112, 67, 0.95)); }
+    }
+
+    @keyframes lavaFlow {
+      0% { background-position-x: 0px; }
+      100% { background-position-x: 48px; }
+    }
+
+    @keyframes lavaBubble {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+      50% { transform: translateY(-6px) scale(1.18); opacity: 1; }
     }
 
     @keyframes floatCloud {
@@ -157,9 +183,12 @@
 
     @keyframes floatScore {
       0% { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
-      100% { transform: translate(-50%, -44px) scale(1.15); opacity: 0; }
+      100% { transform: translate(-50%, -52px) scale(1.2); opacity: 0; }
     }
 
+    .bump-anim { animation: blockBump 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .eruption-shake { animation: eruptionShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .volcano-glow { animation: volcanoPulse 0.7s ease-in-out infinite; }
     .cloud-float { animation: floatCloud 6s ease-in-out infinite; }
     .cloud-float-slow { animation: floatCloud 9s ease-in-out infinite reverse; }
     .coin-anim { animation: coinBounce 1.6s ease-in-out infinite; }
@@ -195,7 +224,7 @@
       font-size: 11px;
       color: #FACC15;
       text-shadow: 2px 2px 0 #2C3E50;
-      animation: floatScore 0.85s ease-out forwards;
+      animation: floatScore 0.95s ease-out forwards;
     }
 
     .card-completed {
@@ -229,6 +258,7 @@
       background-size: 16px 14px;
       animation: waveShift 1.8s linear infinite;
       border-top: 3px solid var(--pixel-border);
+      transition: all 0.35s ease;
     }
 
     .mario-grass-strip {
@@ -255,6 +285,57 @@
       border-top: 3px solid var(--pixel-border);
     }
 
+    /* 頁面底部岩漿層 */
+    #bottom-lava-layer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 18px;
+      z-index: 40;
+      pointer-events: none;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    #bottom-lava-layer.active {
+      opacity: 1;
+      height: 46px;
+    }
+
+    #bottom-lava-layer.surge {
+      height: 76px;
+    }
+
+    .lava-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-top: 3px solid #2C3E50;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #FF3D00 0px,
+          #FF6D00 14px,
+          #FFD600 22px,
+          #FF3D00 34px,
+          #DD2C00 48px
+        );
+      background-size: 48px 100%;
+      animation: lavaFlow 1.1s linear infinite;
+      box-shadow: 0 -6px 24px rgba(255, 87, 34, 0.85), inset 0 5px 0 rgba(255, 241, 118, 0.75);
+      overflow: hidden;
+    }
+
+    .lava-bubble {
+      position: absolute;
+      bottom: 4px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FFF59D, #FF9100 65%, #D50000 100%);
+      border: 1.5px solid #2C3E50;
+      animation: lavaBubble 1.15s ease-in-out infinite;
+    }
+
     .pixel-particle {
       position: fixed;
       pointer-events: none;
@@ -279,7 +360,7 @@
     </svg>
   </div>
 
-  <div class="relative z-10 w-full max-w-xl mx-auto px-2.5 sm:px-3 pt-2.5 sm:pt-3">
+  <div id="shell-root" class="relative z-10 w-full max-w-xl mx-auto px-2.5 sm:px-3 pt-2.5 sm:pt-3">
 
     <header class="pixel-box bg-[#FFFDF7] p-2.5 sm:p-3 mb-3 relative overflow-hidden">
       <div class="flex items-center justify-between gap-1.5 text-[10px] sm:text-xs text-slate-700 mb-2 pb-1.5 border-b-2 border-dashed border-slate-300">
@@ -291,6 +372,11 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <span id="hud-progress-text" class="text-emerald-700 font-bold whitespace-nowrap">CLEAR: 0%</span>
           <span class="coin-anim inline-block text-sm leading-none">🍊</span>
+          <button id="lava-toggle-btn" type="button" onclick="toggleLavaPersistence(event)"
+                  title="切換底部岩漿常駐/冷卻"
+                  class="pixel-btn bg-orange-100 hover:bg-orange-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-800">
+            <span id="lava-btn-icon">🌋</span>
+          </button>
           <button id="weather-toggle-btn" type="button" onclick="cycleWeather(event)"
                   title="切換濟州天氣特效"
                   class="pixel-btn bg-sky-100 hover:bg-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-800">
@@ -329,15 +415,29 @@
           <path d="M6 7L8 5H13L14 7H6Z" fill="#82C99A"/>
         </svg>
 
-        <svg class="absolute bottom-3 left-1/2 -translate-x-1/2 w-52 sm:w-60 h-20 pointer-events-none" viewBox="0 0 64 24" fill="none">
-          <polygon points="4,24 24,5 40,5 60,24" fill="#5D6D7E"/>
-          <polygon points="8,24 25,6 39,6 56,24" fill="#7F8C8D"/>
-          <polygon points="20,9 24,5 32,7 40,5 44,9 38,11 32,9 26,11" fill="#FFFFFF"/>
-        </svg>
+        <!-- 可點擊噴發岩漿的火山 -->
+        <button id="volcano-trigger" type="button" onclick="eruptVolcano(event)"
+                title="點擊火山噴發岩漿＆觸發震動！"
+                class="absolute bottom-3 left-1/2 -translate-x-1/2 w-52 sm:w-60 h-20 cursor-pointer focus:outline-none transition-transform active:scale-95 group z-10">
+          <svg id="volcano-svg" class="w-full h-full overflow-visible" viewBox="0 0 64 24" fill="none">
+            <polygon points="4,24 24,5 40,5 60,24" fill="#5D6D7E" stroke="#2C3E50" stroke-width="1.2"/>
+            <polygon points="8,24 25,6 39,6 56,24" fill="#7F8C8D"/>
+            <!-- 火山口岩漿核心 -->
+            <polygon id="volcano-core" points="24,5 40,5 37,9 27,9" fill="#FF5722"/>
+            <polygon points="20,9 24,5 32,7 40,5 44,9 38,11 32,9 26,11" fill="#FFFFFF"/>
+            <!-- 岩漿流痕（噴發時點亮） -->
+            <path id="lava-stream-left" d="M29 8L25 16L22 24" stroke="#FF3D00" stroke-width="2.4" stroke-linecap="round" opacity="0.25"/>
+            <path id="lava-stream-center" d="M32 8L33 17L35 24" stroke="#FFD600" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+            <path id="lava-stream-right" d="M36 8L40 15L43 24" stroke="#FF6D00" stroke-width="2.2" stroke-linecap="round" opacity="0.25"/>
+          </svg>
+          <span class="absolute top-0.5 right-2 bg-[#FF3D00] text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-[#2C3E50] shadow-[1px_1px_0px_#2C3E50] group-hover:bg-[#FF6D00]">
+            🌋 噴發
+          </span>
+        </button>
 
         <button type="button" onclick="interactMascot('hareubang', event)"
                 title="點擊跟石頭爺爺打招呼！"
-                class="absolute bottom-3 left-2.5 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+                class="absolute bottom-3 left-2.5 sm:left-5 group cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5 z-10">
           <svg class="w-10 h-13 sm:w-11 sm:h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 20" fill="none">
             <path d="M7 0h2v1H7V0zM4 1h8v3H4V1zm-1 2h10v1H3V3zm1 1h8v6H4V4zm-1 6h10v9H3v-9z" fill="#566573"/>
             <path d="M4 1h8v2H4V1z" fill="#FF9F43"/>
@@ -349,7 +449,7 @@
 
         <button type="button" onclick="interactMascot('tree', event)"
                 title="點擊搖晃濟州橘子樹！"
-                class="absolute bottom-3 right-2.5 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5">
+                class="absolute bottom-3 right-2.5 sm:right-5 cursor-pointer focus:outline-none transition-transform active:scale-90 hover:-translate-y-0.5 z-10">
           <svg class="w-11 h-13 sm:w-12 sm:h-14 drop-shadow-[1px_1px_0px_#2C3E50]" viewBox="0 0 16 18" fill="none">
             <path d="M4 1h8v2H4V1zM2 3h12v6H2V3zm1 6h10v2H3V9z" fill="#27AE60"/>
             <path d="M7 11h2v6H7v-6z" fill="#8D6E63"/>
@@ -358,7 +458,7 @@
           </svg>
         </button>
 
-        <div id="pixel-tourist" style="left: 31%;" class="absolute bottom-3 pointer-events-none">
+        <div id="pixel-tourist" style="left: 31%;" class="absolute bottom-3 pointer-events-none z-10">
           <svg class="w-7 h-8" viewBox="0 0 12 14" fill="none">
             <path d="M3 0h6v2H3V0zm0 2h7v1H3V2z" fill="#FF9F43"/>
             <path d="M3 3h5v4H3V3z" fill="#FDEBD0"/>
@@ -443,7 +543,7 @@
         </div>
       </div>
 
-      <div class="jeju-ocean-waves"></div>
+      <div id="footer-ocean-strip" class="jeju-ocean-waves"></div>
       <div class="mario-grass-strip"></div>
       <div class="mario-ground py-2.5 sm:py-3 px-3 text-center">
         <p class="font-pixel-en text-[8px] sm:text-[9px] text-white drop-shadow-[1px_1px_0px_#2C3E50] leading-relaxed">
@@ -452,6 +552,18 @@
       </div>
     </footer>
 
+  </div>
+
+  <!-- 頁面底部岩漿層 -->
+  <div id="bottom-lava-layer" aria-hidden="true">
+    <div class="lava-surface">
+      <span class="lava-bubble" style="left: 8%; width: 12px; height: 10px; animation-delay: 0s;"></span>
+      <span class="lava-bubble" style="left: 23%; width: 16px; height: 12px; animation-delay: 0.35s;"></span>
+      <span class="lava-bubble" style="left: 41%; width: 10px; height: 8px; animation-delay: 0.7s;"></span>
+      <span class="lava-bubble" style="left: 62%; width: 18px; height: 13px; animation-delay: 0.2s;"></span>
+      <span class="lava-bubble" style="left: 79%; width: 12px; height: 9px; animation-delay: 0.55s;"></span>
+      <span class="lava-bubble" style="left: 92%; width: 14px; height: 11px; animation-delay: 0.85s;"></span>
+    </div>
   </div>
 
   <script>
@@ -568,6 +680,8 @@
 
     let audioCtx = null;
     let sfxEnabled = localStorage.getItem("jeju2027_sfx") !== "off";
+    let lavaPersistent = false;
+    let lavaDecayTimer = null;
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -592,6 +706,16 @@
       gain.connect(ctx.destination);
       osc.start(startTime);
       osc.stop(startTime + duration);
+    }
+
+    function playEruptionSound() {
+      const ctx = getAudioCtx();
+      if (!ctx || !sfxEnabled) return;
+      const now = ctx.currentTime;
+      playTone(110, "sawtooth", now, 0.22, 0.09);
+      playTone(82, "square", now + 0.1, 0.28, 0.08);
+      playTone(220, "sawtooth", now + 0.22, 0.18, 0.07);
+      playTone(146.83, "triangle", now + 0.35, 0.3, 0.09);
     }
 
     function playCoinSound() {
@@ -627,6 +751,102 @@
       });
     }
 
+    function triggerHapticEruption() {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate([120, 50, 180, 60, 220]);
+      }
+      const shell = document.getElementById("shell-root");
+      if (shell) {
+        shell.classList.remove("eruption-shake");
+        void shell.offsetWidth;
+        shell.classList.add("eruption-shake");
+      }
+    }
+
+    function spawnLavaBombs(originX, originY, count = 18) {
+      const lavaEmojis = ["🔥", "🌋", "🧨", "🟠", "✨"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "pixel-particle select-none";
+        el.textContent = lavaEmojis[i % lavaEmojis.length];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.fontSize = `${14 + Math.random() * 10}px`;
+        document.body.appendChild(el);
+
+        const spreadX = (Math.random() - 0.5) * 280;
+        const apexY = -90 - Math.random() * 110;
+        const endY = window.innerHeight - originY + 20;
+
+        const anim = el.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(0.7)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${spreadX * 0.55}px), calc(-50% + ${apexY}px)) scale(1.25)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(calc(-50% + ${spreadX}px), calc(-50% + ${endY}px)) scale(0.9)`, opacity: 0 }
+          ],
+          { duration: 1050 + Math.random() * 550, easing: "cubic-bezier(0.2, 0.8, 0.35, 1)" }
+        );
+        anim.onfinish = () => el.remove();
+      }
+    }
+
+    function setLavaState(active, surge = false) {
+      const layer = document.getElementById("bottom-lava-layer");
+      const ocean = document.getElementById("footer-ocean-strip");
+      if (!layer) return;
+      layer.classList.toggle("active", active || lavaPersistent);
+      layer.classList.toggle("surge", surge);
+      document.body.classList.toggle("volcano-alert", surge);
+      if (ocean) {
+        ocean.style.backgroundColor = (active || lavaPersistent) ? "#FF5722" : "#38BDF8";
+      }
+    }
+
+    function toggleLavaPersistence(event) {
+      if (event) event.stopPropagation();
+      lavaPersistent = !lavaPersistent;
+      document.getElementById("lava-btn-icon").textContent = lavaPersistent ? "🛑" : "🌋";
+      setLavaState(lavaPersistent, false);
+      playBumpSound();
+      showDioramaBubble(lavaPersistent ? "底部岩漿常駐模式 ON！🔥" : "底部岩漿已解除常駐 ❄️");
+    }
+
+    function eruptVolcano(event) {
+      if (event) event.stopPropagation();
+      const trigger = document.getElementById("volcano-trigger");
+      const svg = document.getElementById("volcano-svg");
+      const core = document.getElementById("volcano-core");
+      const streams = [
+        document.getElementById("lava-stream-left"),
+        document.getElementById("lava-stream-center"),
+        document.getElementById("lava-stream-right")
+      ];
+
+      if (svg) svg.classList.add("volcano-glow");
+      if (core) core.setAttribute("fill", "#FFD600");
+      streams.forEach(s => s && s.setAttribute("opacity", "1"));
+
+      triggerHapticEruption();
+      playEruptionSound();
+
+      const rect = trigger ? trigger.getBoundingClientRect() : { left: window.innerWidth / 2, top: 140, width: 120, height: 40 };
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + 10;
+
+      spawnLavaBombs(cx, cy, 20);
+      spawnFloatingScore(cx, cy, "🌋 +500 🔥");
+      showDioramaBubble("漢拏山岩漿噴發！底部岩漿湧起啦！🔥");
+
+      setLavaState(true, true);
+      clearTimeout(lavaDecayTimer);
+      lavaDecayTimer = setTimeout(() => {
+        setLavaState(lavaPersistent, false);
+        if (svg) svg.classList.remove("volcano-glow");
+        if (core) core.setAttribute("fill", "#FF5722");
+        streams.forEach(s => s && s.setAttribute("opacity", "0.25"));
+      }, 4500);
+    }
+
     function toggleSound(event) {
       if (event) event.stopPropagation();
       sfxEnabled = !sfxEnabled;
@@ -642,7 +862,7 @@
       el.style.left = `${Math.min(window.innerWidth - 48, Math.max(48, x))}px`;
       el.style.top = `${y - 12}px`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 860);
+      setTimeout(() => el.remove(), 960);
     }
 
     function spawnPixelBurst(x, y, emojis = ["🍊", "⭐", "❄️", "🌺"], count = 8) {
@@ -767,9 +987,9 @@
       showDioramaBubble(MASCOT_LINES.qblock[Math.floor(Math.random() * MASCOT_LINES.qblock.length)]);
     }
 
-    const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v8";
-    const STORAGE_KEY_ACTIVE_DAY = "jeju2027_mario_active_day_v8";
-    const STORAGE_KEY_CUSTOM_PREP = "jeju2027_mario_custom_prep_v8";
+    const STORAGE_KEY_COMPLETED = "jeju2027_mario_completed_v9";
+    const STORAGE_KEY_ACTIVE_DAY = "jeju2027_mario_active_day_v9";
+    const STORAGE_KEY_CUSTOM_PREP = "jeju2027_mario_custom_prep_v9";
 
     const savedDay = localStorage.getItem(STORAGE_KEY_ACTIVE_DAY);
     let currentDay = (savedDay && TRIP_DATA[savedDay]) ? savedDay : "1/13";
@@ -1027,7 +1247,7 @@
         </div>
         ${dayCleared ? `<div class="pixel-box bg-[#FACC15] p-3 text-center animate-bounce"><div class="font-pixel-en text-xs text-[#2C3E50]">★ COURSE CLEAR! ★</div><div class="text-sm font-bold text-[#2C3E50] mt-0.5">恭喜完成 ${esc(dayKey)} 所有濟州島冒險任務！🍊🎉</div></div>` : ''}
         <div class="flex items-center justify-between px-1.5 py-0.5 text-[11px] sm:text-xs font-bold text-slate-700 gap-2">
-          <span>💡 點 <span class="q-block px-1 font-pixel-en text-[9px]">?</span> 展開 · 左右滑動切日</span>
+          <span>💡 點 <span class="q-block px-1 font-pixel-en text-[9px]">?</span> 展開 · 點火山噴發 🔥</span>
           <span class="shrink-0">點 🪙 打卡</span>
         </div>
         <div class="space-y-3">${cardsHtml}</div>
